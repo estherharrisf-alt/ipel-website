@@ -84,20 +84,43 @@ The date is always written year-month-day. The course page then shows a small li
 
 1. Put the new photo in `src/assets/photos/` (a JPG, ideally around 1000 to 1300 pixels on the long side).
 2. Add a line for it in `content/photos.json` with a short description (`alt`) of what it shows, the crop focus (`"50% 40%"` keeps the middle; the first number moves left/right, the second up/down), where it is used, and `"consent": false` until you have written permission from everyone recognizable in it.
-3. To use it on a course, put its file name in the course's `"photo"` field.
+3. To use it on a course, put its file name in the course's `"photo"` field. Give every photo a short `"caption"` (what is shown, never the people); galleries show it under the photo.
 
 Don't use stock photos or AI-generated people. A course without a photo uses the text-only layout, which is designed to look finished.
 
-## Change the phone number
+## Change the phone numbers
 
-Open `content/site.json` and change both:
+Open `content/site.json`. The main number is the WhatsApp line and the first call number:
 
 ```json
 "phoneDisplay": "0776 417 845",
-"phoneInternational": "+231776417845"
+"phoneInternational": "+231776417845",
+"otherPhones": [
+  { "display": "0886 124 415", "international": "+231886124415" },
+  { "display": "0777 686 032", "international": "+231777686032" },
+  { "display": "0880 614 345", "international": "+231880614345" }
+]
 ```
 
-`phoneDisplay` is what people read. `phoneInternational` is used for the WhatsApp and call links: `+231`, then the number without its first `0` and without spaces. The number is stored only here, and every button on the site uses it.
+`display` is what people read. `international` is used for the links: `+231`, then the number without its first `0` and without spaces. The other numbers appear as tap-to-call links in the footer and on About & Visit. Numbers are stored only here; every button on the site uses them.
+
+## Set the exact place on the map
+
+The map on About & Visit shows whatever `mapQuery` in `content/site.json` says:
+
+```json
+"mapQuery": "72nd Boulevard, Paynesville, Liberia"
+```
+
+For the exact spot, open Google Maps, press and hold on the campus, copy the two numbers it shows (for example `6.2912, -10.7245`) and use them: `"mapQuery": "6.2912,-10.7245"`. If you have a checked Google Maps link, put it in `"mapUrl"` and the "Open in Google Maps" link will use it. The map loads from Google only when a visitor taps **Show map**, so pages stay fast and nothing is sent to Google before that.
+
+## Swap the logo
+
+Put the new file (PNG or JPG, at least 500 pixels wide) in `src/assets/brand/` and change `"file"` under `"crest"` in `content/site.json`. The header, the browser tab icon and every share image use it.
+
+## The WhatsApp prompt
+
+A small card slides up from the bottom about 7 seconds after a page opens, inviting the visitor to chat on WhatsApp (on a course page the message names the course). It shows once per visit, never covers the page, closes with ✕, "Not now" or Escape, stays away once the visitor has opened WhatsApp, and is not shown on the Beauty Salon page, which has its own request form. To change the delay, edit `NUDGE_DELAY` in `src/scripts/nudge.ts`.
 
 ## Run the launch check
 
@@ -111,7 +134,7 @@ This lists everything that still has to be confirmed before the site can go publ
 
 `content/site.json` has `"mode": "preview"` or `"mode": "live"`.
 
-- **Preview** (now): search engines are told not to list the site, every page carries a strip saying it is a preview, and missing course details show a dashed "To confirm with IPEL" note.
+- **Preview** (now): search engines are told not to list the site, and missing details (course summaries, the exact map pin) show a dashed "To confirm with IPEL" note.
 - **Live**: the site can be found by search engines and gets a sitemap. The build **refuses to finish** while anything in the launch check is unconfirmed, and prints the list.
 
 Only the site owner changes `mode`, any `confirmed` value, or a photo's `consent`.

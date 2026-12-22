@@ -1,7 +1,6 @@
 // Filter and URL, all course links, phone menu, JS off, 404, narrow screens, axe.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
-import { courses, PAGES, waText } from './helpers.ts';
+import { courses, expect, PAGES, test, waText } from './helpers.ts';
 
 test.describe('program filter', () => {
   test('keeps the choice in the URL; Back and Forward work', async ({ page }) => {
@@ -68,8 +67,9 @@ test.describe('phone menu', () => {
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
     await button.click();
     await expect(page.getByRole('button', { name: 'Close' })).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByRole('link', { name: 'Beauty Salon', exact: true })).toBeVisible();
-    await page.getByRole('link', { name: 'Programs', exact: true }).focus();
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav.getByRole('link', { name: 'Beauty Salon', exact: true })).toBeVisible();
+    await nav.getByRole('link', { name: 'Programs', exact: true }).focus();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
     await expect(page.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
@@ -88,7 +88,9 @@ test.describe('with JavaScript off', () => {
 
   test('menu links stay reachable', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'About & Visit' })).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About & Visit' }),
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
   });
 
@@ -112,11 +114,11 @@ test('the not-found page returns a real 404', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("We can't find that page");
 });
 
-test('preview mode: every page is noindex and shows the strip', async ({ page }) => {
+test('preview mode: every page is noindex, with no preview strip', async ({ page }) => {
   for (const path of PAGES) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-    await expect(page.getByText('Preview for IPEL to review. Not public yet.')).toBeVisible();
+    await expect(page.getByText('Preview for IPEL to review')).toHaveCount(0);
   }
 });
 
@@ -135,7 +137,9 @@ test.describe('accessibility', () => {
   for (const path of PAGES) {
     test(`axe finds no violations on ${path}`, async ({ page }) => {
       await page.goto(path);
-      const results = await new AxeBuilder({ page })
+      const results = await new AxeBuilder({
+        page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'],
+      })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
       expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);

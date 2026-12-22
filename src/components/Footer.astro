@@ -1,35 +1,58 @@
 ---
+import Button from './Button.astro';
+import PhoneList from './PhoneList.astro';
 import type { Site } from '../lib/schemas.ts';
-import { telUrl } from '../lib/messages.ts';
+import { buildMessage, whatsappUrl } from '../lib/messages.ts';
 
 interface Props {
   site: Site;
 }
 const { site } = Astro.props;
 const { road, near, behind } = site.address;
+const chat = whatsappUrl(site.phoneInternational, buildMessage({ kind: 'general' }));
 ---
 
 <footer class="site-footer">
-  <div class="wrap footer-row">
-    <div>
-      <h2 class="small">Visit {site.name} in Paynesville</h2>
-      <p>
+  <div class="wrap footer-grid">
+    <section class="visit" aria-labelledby="footer-visit">
+      <h2 class="small" id="footer-visit">
+        Visit {site.name} in Paynesville
+      </h2>
+      <p class="address">
         {road}, near {near}, behind {behind}
       </p>
-    </div>
-    <div class="footer-links">
-      <a class="textlink" href={telUrl(site.phoneInternational)}>
-        Call {site.phoneDisplay}
-      </a>
       <a class="textlink" href="/about#finding-the-campus">
         Get directions
       </a>
-      <a class="textlink" href="/programs#staff-training">
-        Staff training
-      </a>
-    </div>
+    </section>
+    <section aria-labelledby="footer-call">
+      <h3 id="footer-call">Call or message us</h3>
+      <PhoneList site={site} tone="dark" />
+      <Button href={chat} variant="on-royal" icon="chat" whatsapp class="footer-chat">
+        Chat on WhatsApp
+      </Button>
+    </section>
+    <nav aria-labelledby="footer-pages">
+      <h3 id="footer-pages">Explore</h3>
+      <ul class="footer-links" role="list">
+        <li>
+          <a href="/programs">Programs</a>
+        </li>
+        <li>
+          <a href="/programs#staff-training">Staff training</a>
+        </li>
+        <li>
+          <a href="/beauty-salon">Beauty Salon</a>
+        </li>
+        <li>
+          <a href="/about">About &amp; Visit</a>
+        </li>
+      </ul>
+    </nav>
   </div>
-  <p class="wrap legal">{site.fullName}</p>
+  <div class="wrap legal-row">
+    <p class="legal">{site.fullName}</p>
+  </div>
 </footer>
 
 <style>
@@ -37,49 +60,68 @@ const { road, near, behind } = site.address;
     background: var(--ink);
     color: var(--white);
   }
-  .footer-row {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-top: 40px;
+  .footer-grid {
+    display: grid;
+    gap: 36px;
+    padding-top: 44px;
+    padding-bottom: 36px;
   }
-  .footer-row p {
+  .address {
     max-width: 420px;
     margin-top: 12px;
     color: var(--on-ink);
   }
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 28px;
-  }
+  .visit .textlink,
   .footer-links a {
     color: var(--white);
   }
+  .visit .textlink:hover,
   .footer-links a:hover {
     color: var(--on-ink);
   }
+  h3 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-ink);
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  .site-footer :global(.footer-chat) {
+    margin-top: 16px;
+  }
+  .legal-row {
+    border-top: 1px solid rgba(211, 218, 230, 0.18);
+  }
   .legal {
     padding-top: 20px;
-    padding-bottom: 36px;
+    padding-bottom: 32px;
     font-size: 14px;
     color: var(--legal);
   }
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .visit {
+      grid-column: 1 / -1;
+    }
+  }
   @media (min-width: 960px) {
-    .footer-row {
-      flex-direction: row;
-      gap: 80px;
+    .footer-grid {
+      grid-template-columns: 1.3fr 1fr 0.7fr;
+      gap: 64px;
       padding-top: 64px;
+      padding-bottom: 48px;
     }
-    .footer-row > * {
-      flex: 1 1 0;
-    }
-    .footer-links {
-      align-content: flex-start;
-      gap: 4px 40px;
-    }
-    .legal {
-      padding-top: 32px;
+    .visit {
+      grid-column: auto;
     }
   }
 </style>

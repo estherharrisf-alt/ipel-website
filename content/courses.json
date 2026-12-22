@@ -9,7 +9,7 @@
     "startDate": null,
     "duration": null,
     "venue": null,
-    "photo": null,
+    "photo": "17_Makeup-Application.jpg",
     "published": true,
     "confirmed": false,
     "note": "Combined program. Ask how it differs from the two single courses."
@@ -39,7 +39,7 @@
     "startDate": null,
     "duration": null,
     "venue": null,
-    "photo": null,
+    "photo": "20_Nail-Art-Portfolio.jpg",
     "published": true,
     "confirmed": false,
     "note": null
@@ -69,7 +69,7 @@
     "startDate": null,
     "duration": null,
     "venue": null,
-    "photo": null,
+    "photo": "18_Salon-Practical.jpg",
     "published": true,
     "confirmed": false,
     "note": null
@@ -99,7 +99,7 @@
     "startDate": null,
     "duration": null,
     "venue": null,
-    "photo": "05_Tailoring-Class.jpg",
+    "photo": "19_Tailoring-Class.jpg",
     "published": true,
     "confirmed": false,
     "note": null

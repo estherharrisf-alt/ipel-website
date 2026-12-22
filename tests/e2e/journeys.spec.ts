@@ -1,6 +1,5 @@
 // The four visitor journeys, by touch and by keyboard.
-import { expect, test } from '@playwright/test';
-import { site, waText } from './helpers.ts';
+import { expect, site, test, waText } from './helpers.ts';
 
 test.describe('1. Find a course and ask on WhatsApp', () => {
   test('from Home to a named course message', async ({ page, isMobile }) => {
@@ -123,11 +122,13 @@ test.describe('4. Find the campus, or call', () => {
     ]) {
       await expect(page.locator('.landmarks')).toContainText(text);
     }
-    await expect(page.getByRole('link', { name: 'Call IPEL' })).toHaveAttribute(
-      'href',
-      `tel:${site.phoneInternational}`,
-    );
-    await expect(page.getByText(`Message or call ${site.phoneDisplay}.`)).toBeVisible();
+    const talk = page.locator('.contact');
+    for (const phone of [{ display: site.phoneDisplay, international: site.phoneInternational }, ...site.otherPhones]) {
+      await expect(talk.getByRole('link', { name: `Call ${phone.display}` })).toHaveAttribute(
+        'href',
+        `tel:${phone.international}`,
+      );
+    }
     expect(waText(await page.getByRole('link', { name: /Message IPEL/ }).getAttribute('href'))).toBe(
       'Hello IPEL, I have a question about your institute.',
     );

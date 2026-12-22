@@ -34,7 +34,9 @@ export function collectIssues(content: Content): LaunchIssues {
   const reminders: string[] = [];
 
   if (!site.phoneConfirmed)
-    blockers.push(`Phone number ${site.phoneDisplay} is not confirmed (site.json: phoneConfirmed)`);
+    blockers.push(
+      `Phone numbers ${[site.phoneDisplay, ...site.otherPhones.map((p) => p.display)].join(', ')} are not confirmed (site.json: phoneConfirmed)`,
+    );
   if (!site.address.confirmed) blockers.push('Campus address is not confirmed (site.json: address.confirmed)');
   if (!site.crest.confirmed) blockers.push(`Crest "${site.crest.file}" is not confirmed (site.json: crest.confirmed)`);
   if (!site.siteUrl) blockers.push('There is no web address (site.json: siteUrl)');

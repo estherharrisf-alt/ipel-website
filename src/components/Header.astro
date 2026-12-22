@@ -3,12 +3,14 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Site } from '../lib/schemas.ts';
 import { getCrest } from '../lib/content.ts';
+import { buildMessage, telUrl, whatsappUrl } from '../lib/messages.ts';
 
 interface Props {
   site: Site;
 }
 const { site } = Astro.props;
 const crest = await getCrest(site);
+const chat = whatsappUrl(site.phoneInternational, buildMessage({ kind: 'general' }));
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
 
 const links = [
@@ -22,7 +24,7 @@ const links = [
 <header class="site-header" data-header>
   <div class="wrap header-row">
     <a class="brand" href="/">
-      <Image src={crest} alt="" width={60} height={58} densities={[1, 2]} format="webp" loading="eager" />
+      <Image src={crest} alt="" width={64} height={63} densities={[1, 2]} format="webp" loading="eager" />
       <span class="brand-name">{site.name}</span>
       <span class="brand-full">
         Institute of Professional
@@ -41,6 +43,16 @@ const links = [
           {link.label}
         </a>
       ))}
+      <div class="nav-contact">
+        <a class="nav-chat" href={chat} target="_blank" rel="noopener">
+          <Icon name="chat" size={18} />
+          Chat on WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span>
+        </a>
+        <a class="nav-call" href={telUrl(site.phoneInternational)}>
+          <Icon name="phone" size={18} />
+          Call {site.phoneDisplay}
+        </a>
+      </div>
     </nav>
   </div>
 </header>
@@ -51,9 +63,15 @@ const links = [
 </script>
 
 <style>
+  /* Sticky, so the menu and WhatsApp are always one tap away on long pages. */
   .site-header {
-    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.97);
     border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: saturate(1.4) blur(8px);
+    backdrop-filter: saturate(1.4) blur(8px);
   }
   .header-row {
     display: flex;
@@ -72,7 +90,7 @@ const links = [
   }
   .brand img {
     width: 46px;
-    height: 44px;
+    height: 45px;
     object-fit: contain;
   }
   .brand-name {
@@ -138,6 +156,38 @@ const links = [
   .nav a:hover {
     color: var(--royal-dark);
   }
+  .nav-contact {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+  .nav .nav-contact a {
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--royal);
+    border-top: 1px solid var(--royal);
+    border-radius: 4px;
+    font-size: 15px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .nav .nav-chat {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .nav .nav-chat:hover {
+    background: var(--royal-dark);
+    color: var(--white);
+  }
+  @media (min-width: 480px) and (max-width: 959px) {
+    .nav-contact {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
 
   @media (min-width: 960px) {
     .header-row {
@@ -147,13 +197,13 @@ const links = [
     }
     .brand img {
       width: 60px;
-      height: 58px;
+      height: 59px;
     }
     .brand-name {
       font-size: 34px;
     }
     .brand-full {
-      display: block;
+      display: none;
     }
     .menu-btn {
       display: none;
@@ -164,7 +214,7 @@ const links = [
       display: flex;
       flex-basis: auto;
       flex-direction: row;
-      gap: 36px;
+      gap: 28px;
       padding: 0;
     }
     .nav a {
@@ -179,6 +229,30 @@ const links = [
     .nav a[aria-current='page'] {
       box-shadow: none;
       border-bottom-color: var(--gold);
+    }
+    .nav {
+      align-items: center;
+    }
+    .nav-contact {
+      display: flex;
+      padding: 0;
+      border-top: 0;
+    }
+    .nav .nav-call {
+      display: none;
+    }
+    .nav .nav-contact a {
+      border-bottom: 1px solid var(--royal);
+      min-height: 44px;
+      padding: 0 16px;
+    }
+    .nav .nav-chat:hover {
+      border-bottom-color: var(--royal-dark);
+    }
+  }
+  @media (min-width: 1180px) {
+    .brand-full {
+      display: block;
     }
   }
 </style>

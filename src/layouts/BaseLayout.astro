@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppNudge from '../components/WhatsAppNudge.astro';
 import { getCrest, getSite, isPreview } from '../lib/content.ts';
 
 interface Props {
@@ -10,15 +11,19 @@ interface Props {
   description: string;
   /** Path of the share image, for example /og/home.png */
   shareImage: string;
+  /** The WhatsApp prompt that slides up after a few seconds. Off where a form already invites a message. */
+  nudge?: boolean;
+  /** On a course page, the prompt's message names the course. */
+  nudgeCourse?: string;
 }
 
-const { title, description, shareImage } = Astro.props;
+const { title, description, shareImage, nudge = true, nudgeCourse } = Astro.props;
 const site = await getSite();
 const preview = isPreview(site);
 const crest = await getCrest(site);
 const [favicon, touchIcon] = await Promise.all([
   getImage({ src: crest, width: 32, height: 31, format: 'png' }),
-  getImage({ src: crest, width: 180, height: 174, format: 'png' }),
+  getImage({ src: crest, width: 180, height: 176, format: 'png' }),
 ]);
 
 // Absolute URLs for share previews: the real address once set, else the Vercel address.
@@ -82,24 +87,16 @@ if (site.address.confirmed) {
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    {preview && <div class="preview-strip">Preview for IPEL to review. Not public yet.</div>}
     <Header site={site} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer site={site} />
+    {nudge && <WhatsAppNudge site={site} course={nudgeCourse} />}
   </body>
 </html>
 
 <style>
-  .preview-strip {
-    padding: 8px 20px;
-    background: var(--ink);
-    color: var(--white);
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-  }
   main:focus {
     outline: none;
   }

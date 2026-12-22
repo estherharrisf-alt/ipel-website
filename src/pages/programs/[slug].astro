@@ -41,7 +41,12 @@ const description = course.summary
   : `${course.title}, ${trackLabel.toLowerCase()} at the Institute of Professional Education, Liberia. Ask about the next class on WhatsApp.`;
 ---
 
-<BaseLayout title={`${course.title} | IPEL`} description={description} shareImage={`/og/course/${course.slug}.png`}>
+<BaseLayout
+  title={`${course.title} | IPEL`}
+  description={description}
+  shareImage={`/og/course/${course.slug}.png`}
+  nudgeCourse={course.title}
+>
   {courseData && <script slot="head" type="application/ld+json" set:html={JSON.stringify(courseData)} />}
   <div class:list={['wrap', 'course', { 'has-photo': photo }]}>
     <div class="course-head stack">

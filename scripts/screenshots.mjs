@@ -29,6 +29,8 @@ for (const [device, viewport] of Object.entries(sizes)) {
   const dir = `screenshots/${folder}/${device}`;
   mkdirSync(dir, { recursive: true });
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2 });
+  // Keep the WhatsApp prompt out of full-page shots (state-screenshots.mjs shows it).
+  await context.addInitScript(() => sessionStorage.setItem('ipel-nudge-done', '1'));
   const page = await context.newPage();
   for (const [name, path] of Object.entries(pages)) {
     await page.goto(base + path, { waitUntil: 'networkidle' });

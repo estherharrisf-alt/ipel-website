@@ -1,0 +1,54 @@
+---
+// Every enquiry number from content/site.json as a tap-to-call link.
+import Icon from './Icon.astro';
+import type { Site } from '../lib/schemas.ts';
+import { telUrl } from '../lib/messages.ts';
+
+interface Props {
+  site: Site;
+  tone?: 'light' | 'dark';
+}
+const { site, tone = 'light' } = Astro.props;
+const numbers = [{ display: site.phoneDisplay, international: site.phoneInternational }, ...site.otherPhones];
+---
+
+<ul class:list={['phones', tone]} role="list">
+  {numbers.map((n) => (
+    <li>
+      <a href={telUrl(n.international)}>
+        <Icon name="phone" size={16} />
+        <span>
+          <span class="visually-hidden">Call </span>
+          {n.display}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+  .phones a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dark a {
+    color: var(--white);
+  }
+  .dark a:hover {
+    color: var(--on-ink);
+  }
+  .phones :global(svg) {
+    flex: none;
+    opacity: 0.8;
+  }
+</style>

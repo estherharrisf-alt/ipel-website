@@ -4,6 +4,20 @@
   "fullName": "Institute of Professional Education, Liberia",
   "phoneDisplay": "0776 417 845",
   "phoneInternational": "+231776417845",
+  "otherPhones": [
+    {
+      "display": "0886 124 415",
+      "international": "+231886124415"
+    },
+    {
+      "display": "0777 686 032",
+      "international": "+231777686032"
+    },
+    {
+      "display": "0880 614 345",
+      "international": "+231880614345"
+    }
+  ],
   "phoneConfirmed": false,
   "address": {
     "road": "72nd SKD Boulevard Road",
@@ -13,9 +27,10 @@
     "confirmed": false
   },
   "mapUrl": null,
+  "mapQuery": "72nd Boulevard, Paynesville, Liberia",
   "entrancePhoto": null,
   "crest": {
-    "file": "crest-temporary.png",
+    "file": "ipel-logo.png",
     "confirmed": false
   },
   "siteUrl": null

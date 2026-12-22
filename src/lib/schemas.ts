@@ -29,14 +29,17 @@ const isoDate = z
     return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
   }, 'This is not a real calendar date');
 
+const phoneNumber = z
+  .string()
+  .regex(/^\+\d{8,15}$/, 'Write the number with + and the country code, no spaces, for example +231 then the number');
+
 export const siteSchema = z.object({
   mode: z.enum(['preview', 'live']),
   name: text,
   fullName: text,
   phoneDisplay: text,
-  phoneInternational: z
-    .string()
-    .regex(/^\+\d{8,15}$/, 'Write the number with + and the country code, no spaces, for example +231 then the number'),
+  phoneInternational: phoneNumber,
+  otherPhones: z.array(z.object({ display: text, international: phoneNumber })).default([]),
   phoneConfirmed: z.boolean(),
   address: z.object({
     road: text,
@@ -46,6 +49,8 @@ export const siteSchema = z.object({
     confirmed: z.boolean(),
   }),
   mapUrl: z.url().nullable(),
+  // What the map shows: an address or place, or "lat,lng" once the exact pin is known.
+  mapQuery: text.nullable().default(null),
   entrancePhoto: text.nullable(),
   crest: z.object({ file: text, confirmed: z.boolean() }),
   siteUrl: z.url().nullable(),
@@ -83,6 +88,8 @@ export const salonServiceSchema = z.object({
 export const photoSchema = z.object({
   file: z.string().regex(/^[\w.-]+\.(jpe?g|png|webp)$/i, 'Give the file name only, for example 01_Makeup-Practice.jpg'),
   alt: text,
+  // Short label shown under the photo in galleries: names what is shown, never the people.
+  caption: text,
   focus: z.string().regex(/^\d{1,3}% \d{1,3}%$/, 'Write the crop focus like "50% 40%"'),
   usedOn: z.array(z.string().regex(/^(home|salon|about|spare|course:[a-z0-9-]+)$/)),
   consent: z.boolean(),

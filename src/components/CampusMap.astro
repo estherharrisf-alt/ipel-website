@@ -1,0 +1,155 @@
+---
+// Google Map of the campus area. It loads only when the visitor asks for it,
+// so nobody downloads Google's code or cookies just by opening the page.
+// The place comes from content/site.json: mapQuery (an address, or "lat,lng"
+// once the exact pin is known) and mapUrl (a checked link, when there is one).
+import Icon from './Icon.astro';
+import type { Site } from '../lib/schemas.ts';
+
+interface Props {
+  site: Site;
+  preview: boolean;
+}
+const { site, preview } = Astro.props;
+const query = site.mapQuery ?? `${site.address.road}, ${site.address.city}, Liberia`;
+const embed = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`;
+const open = site.mapUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+---
+
+<div class="map" data-map data-src={embed} data-title={`Map of ${query}`}>
+  <div class="map-cover" data-map-cover>
+    <span class="pin" aria-hidden="true">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        focusable="false"
+      >
+        <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path>
+        <circle cx="12" cy="9.5" r="2.5"></circle>
+      </svg>
+    </span>
+    <p class="map-place">
+      {site.address.road}
+      <br />
+      <span>{site.address.city}</span>
+    </p>
+    <button class="map-show needs-js" type="button" data-map-show>
+      Show map
+    </button>
+    <p class="map-hint needs-js">Loads Google Maps</p>
+  </div>
+</div>
+<div class="map-links">
+  <a class="textlink" href={open} target="_blank" rel="noopener">
+    Open in Google Maps
+    <Icon name="arrow" size={18} />
+  </a>
+</div>
+{preview && !site.mapUrl && (
+  <p class="todo map-todo">To confirm with IPEL: the exact location of the campus on the map.</p>
+)}
+
+<script>
+  import { initMaps } from '../scripts/map.ts';
+  initMaps();
+</script>
+
+<style>
+  .map {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: #e9eef6;
+    /* A quiet street-grid pattern, drawn in CSS: no image to download. */
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.9) 2px, transparent 2px),
+      linear-gradient(rgba(255, 255, 255, 0.9) 2px, transparent 2px),
+      linear-gradient(
+        32deg,
+        transparent 47%,
+        rgba(255, 255, 255, 0.95) 47%,
+        rgba(255, 255, 255, 0.95) 53%,
+        transparent 53%
+      );
+    background-size:
+      64px 64px,
+      64px 64px,
+      100% 100%;
+  }
+  .map :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .map-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .pin {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--royal);
+    color: var(--white);
+    box-shadow: 0 0 0 6px rgba(16, 55, 128, 0.15);
+  }
+  .map-place {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .map-place span {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .map-show {
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid var(--royal);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--royal);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--fast) var(--ease);
+  }
+  .map-show:hover {
+    background: var(--mist);
+  }
+  .map-hint {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .map-links .textlink {
+    gap: 8px;
+  }
+  .map-todo {
+    margin-top: 8px;
+  }
+  @media (min-width: 960px) {
+    .map {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

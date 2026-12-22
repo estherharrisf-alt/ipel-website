@@ -1,8 +1,19 @@
 import { readFileSync } from 'node:fs';
+import { test as base } from '@playwright/test';
+
+/** Tests run with the WhatsApp prompt already dismissed, so it never covers what they tap. */
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    await page.addInitScript(() => sessionStorage.setItem('ipel-nudge-done', '1'));
+    await use(page);
+  },
+});
+export { expect } from '@playwright/test';
 
 export const site = JSON.parse(readFileSync('content/site.json', 'utf8')) as {
   phoneInternational: string;
   phoneDisplay: string;
+  otherPhones: { display: string; international: string }[];
 };
 export const courses = (
   JSON.parse(readFileSync('content/courses.json', 'utf8')) as {

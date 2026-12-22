@@ -8,10 +8,11 @@ import { getAvailableServices, getPhotoFor, getPublishedCourses, getSite } from 
 const site = await getSite();
 const services = await getAvailableServices();
 const beautyCourses = (await getPublishedCourses()).filter((c) => c.subject === 'Beauty & Cosmetology');
-const [main, second, third] = await Promise.all([
+const [main, ...others] = await Promise.all([
   getPhotoFor('salon', '01_Makeup-Practice.jpg'),
   getPhotoFor('salon', '09_Hair-Styling-Practice.jpg'),
   getPhotoFor('salon', '10_Braiding-Practice.jpg'),
+  getPhotoFor('salon', '18_Salon-Practical.jpg'),
 ]);
 const { road, near, behind, city } = site.address;
 ---
@@ -20,6 +21,7 @@ const { road, near, behind, city } = site.address;
   title="Beauty Salon | IPEL"
   description="The IPEL Beauty Salon in Paynesville is open to clients. Choose makeup, hair styling, braiding or nails and request an appointment on WhatsApp."
   shareImage="/og/beauty-salon.png"
+  nudge={false}
 >
   <div class="wrap salon">
     <div class="stack salon-head">
@@ -33,8 +35,9 @@ const { road, near, behind, city } = site.address;
         class="main"
         sizes="(min-width: 1280px) 460px, (min-width: 960px) 35vw, (min-width: 640px) 60vw, 100vw"
       />
-      <Photo photo={second} sizes="(min-width: 960px) 260px, (min-width: 640px) 38vw, 50vw" widths={[240, 360, 480]} />
-      <Photo photo={third} sizes="(min-width: 960px) 260px, (min-width: 640px) 38vw, 50vw" widths={[240, 360, 480]} />
+      {others.map((photo) => (
+        <Photo photo={photo} sizes="(min-width: 960px) 180px, (min-width: 640px) 38vw, 33vw" widths={[240, 360, 480]} />
+      ))}
     </div>
   </div>
 
@@ -71,11 +74,11 @@ const { road, near, behind, city } = site.address;
   }
   .salon-photos {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
   .salon-photos :global(.photo) {
-    height: 210px;
+    height: 150px;
   }
   .salon-photos :global(.main) {
     grid-column: 1 / -1;
@@ -94,8 +97,9 @@ const { road, near, behind, city } = site.address;
 
   @media (min-width: 640px) {
     .salon-photos {
-      grid-template-columns: 1.6fr 1fr;
-      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1.7fr 1fr;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       height: 540px;
     }
     .salon-photos :global(.photo) {
@@ -104,7 +108,7 @@ const { road, near, behind, city } = site.address;
     }
     .salon-photos :global(.main) {
       grid-column: 1;
-      grid-row: 1 / 3;
+      grid-row: 1 / 4;
       height: 100%;
     }
     .info {

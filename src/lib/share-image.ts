@@ -1,10 +1,11 @@
 // Branded share images (1200 x 630 PNG): the title on royal blue with a gold
-// rule. Rendered at build time. No photos and no crest (the temporary crest
-// is too small to enlarge).
+// rule and the official logo in a white circle. Rendered at build time; no photos.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 const require = createRequire(import.meta.url);
 const font = (file: string) => readFileSync(require.resolve(`@fontsource/${file}`));
@@ -19,7 +20,21 @@ const fonts = [
   },
 ];
 
-type Node = { type: string; props: { style?: Record<string, unknown>; children?: unknown } };
+type Node = { type: string; props: { style?: Record<string, unknown>; children?: unknown; [key: string]: unknown } };
+
+// The crest named in content/site.json, shrunk once for every share image.
+let logo: Promise<string> | null = null;
+function logoDataUri(): Promise<string> {
+  const crest = (
+    JSON.parse(readFileSync(join(process.cwd(), 'content/site.json'), 'utf8')) as { crest: { file: string } }
+  ).crest.file;
+  logo ??= sharp(join(process.cwd(), 'src/assets/brand', crest))
+    .resize(260, 260, { fit: 'contain', background: '#ffffff' })
+    .png()
+    .toBuffer()
+    .then((b) => `data:image/png;base64,${b.toString('base64')}`);
+  return logo;
+}
 const el = (type: string, style: Record<string, unknown>, children?: unknown): Node => ({
   type,
   props: { style, children },
@@ -32,7 +47,8 @@ export interface ShareImage {
 }
 
 export async function renderShareImage({ eyebrow, title, footer }: ShareImage): Promise<Buffer> {
-  const size = title.length > 48 ? 64 : title.length > 28 ? 76 : 88;
+  const size = title.length > 48 ? 60 : title.length > 28 ? 72 : 84;
+  const logoSrc = await logoDataUri();
   const tree = el(
     'div',
     {
@@ -54,10 +70,28 @@ export async function renderShareImage({ eyebrow, title, footer }: ShareImage): 
         el('div', { fontSize: 30, fontWeight: 600, color: '#DCE4F3' }, eyebrow),
         el(
           'div',
-          { fontFamily: 'Lora', fontWeight: 500, fontSize: size, lineHeight: 1.1, letterSpacing: -1, maxWidth: 1000 },
+          { fontFamily: 'Lora', fontWeight: 500, fontSize: size, lineHeight: 1.1, letterSpacing: -1, maxWidth: 820 },
           title,
         ),
       ]),
+      el(
+        'div',
+        {
+          position: 'absolute',
+          top: 64,
+          left: 960, // satori ignores right/bottom offsets
+
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: 168,
+          height: 168,
+          borderRadius: 84,
+          background: '#ffffff',
+          border: '4px solid #BD8B28',
+        },
+        [{ type: 'img', props: { src: logoSrc, width: 116, height: 116, style: { width: 116, height: 116 } } }],
+      ),
       el(
         'div',
         {

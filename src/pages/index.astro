@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import LinkList from '../components/LinkList.astro';
+import Gallery from '../components/Gallery.astro';
 import Photo from '../components/Photo.astro';
 import { TRACK_LABELS } from '../lib/schemas.ts';
 import { getPhotoFor, getPublishedCourses, groupCourses } from '../lib/content.ts';
@@ -14,14 +15,18 @@ const [heroMain, heroSecond, salonPhoto] = await Promise.all([
   getPhotoFor('home', '05_Tailoring-Class.jpg'),
   getPhotoFor('home', '01_Makeup-Practice.jpg'),
 ]);
-// Captions name what is shown, never the people.
+// Eight class photos, mixing vocational subjects. Captions come from photos.json.
 const gallery = await Promise.all(
   [
-    ['07_Pastry-Practice.jpg', 'Pastry'],
-    ['04_Tie-Dye-Fabrics.jpg', 'Tie-dye fabrics'],
-    ['08_Craft-Workshop.jpg', 'Craft workshop'],
-    ['06_Ribbon-Decoration.jpg', 'Ribbon decoration'],
-  ].map(async ([file, caption]) => ({ photo: await getPhotoFor('home', file!), caption })),
+    '07_Pastry-Practice.jpg',
+    '12_Tie-Dye-Rinse.jpg',
+    '20_Nail-Art-Portfolio.jpg',
+    '16_Sewing-Practice.jpg',
+    '11_Braiding-Workshop.jpg',
+    '08_Craft-Workshop.jpg',
+    '13_Mixing-Practice.jpg',
+    '06_Ribbon-Decoration.jpg',
+  ].map((file) => getPhotoFor('home', file)),
 );
 ---
 
@@ -72,17 +77,8 @@ const gallery = await Promise.all(
 
   <section class="wrap section tight" aria-labelledby="classes-title">
     <h2 id="classes-title">From our classes</h2>
-    <div class="gallery">
-      {gallery.map(({ photo, caption }) => (
-        <figure>
-          <Photo
-            photo={photo}
-            sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw"
-            widths={[240, 360, 480]}
-          />
-          <figcaption>{caption}</figcaption>
-        </figure>
-      ))}
+    <div class="gallery-wrap">
+      <Gallery photos={gallery} label="Photos from IPEL classes" />
     </div>
   </section>
 
@@ -154,19 +150,8 @@ const gallery = await Promise.all(
     border-top: 2px solid var(--gold);
   }
 
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 12px;
+  .gallery-wrap {
     margin-top: 24px;
-  }
-  .gallery :global(.photo) {
-    aspect-ratio: 3 / 4;
-    height: auto;
-  }
-  .gallery figcaption {
-    padding-top: 8px;
-    font-weight: 600;
   }
 
   .split {
@@ -198,10 +183,6 @@ const gallery = await Promise.all(
     .subjects {
       grid-template-columns: 1fr 1fr;
       gap: 40px;
-    }
-    .gallery {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
     }
     .split {
       grid-template-columns: 1fr 1fr;
@@ -242,8 +223,7 @@ const gallery = await Promise.all(
     .subjects :global(.linklist a) {
       font-size: 21px;
     }
-    .gallery {
-      gap: 24px;
+    .gallery-wrap {
       margin-top: 36px;
     }
     .split {

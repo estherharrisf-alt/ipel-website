@@ -54,3 +54,20 @@ Minor decisions made during the build, one line each.
 - Vercel project `ipel-website`, linked to the GitHub repo (production branch `main`). The preview was deployed to production from `claude/epic-brown-6in5o9` so it gets the plain address https://ipel-website.vercel.app; later pushes to the branch make protected branch previews until it is merged into `main`.
 - Vercel builds with Node 24.x, `npm ci`, `npm run build`, output `dist/`.
 - `BASE_URL=https://... npm run test:e2e` runs the browser tests against a deployed site; over this session's proxy they need `--workers=1`.
+
+## Round 2 (22 Dec 2026)
+
+- Official logo saved as `src/assets/brand/ipel-logo.png` (white margin trimmed); crest in site.json now points to it, `confirmed` left as it was. Used in the header, favicon and share images (in a white circle with a gold ring). The temporary crest is removed.
+- Preview strip removed at your request ("AI vibes"). Preview mode still tells search engines not to list the site.
+- Ten new class photos added as 11–20 (so they don't clash with 01–10), each with alt text and a caption that names what is shown, never the people. `consent` stays false until you change it or ask me to.
+- Course photos: Nail Technology & Design gets the nail designs, the combined Makeup and Hair course gets makeup application, Cosmetology gets the salon practical, Tailoring & Fashion Design switches to the new landscape tailoring class (it suits the wide desktop frame). Photo 05 stays on the home hero.
+- Home gallery grows to eight photos; on phones it is a swipeable row with a "Swipe for more photos" hint, a grid from 640 px. About & Visit gets its own four-photo gallery. The salon page shows four photos.
+- Captions moved from code into photos.json (`caption`).
+- Phone numbers: all four from your message are stored in site.json. 0776 417 845 stays the WhatsApp line and the first call number (the spec's working line); the other three are tap-to-call links in the footer and on About & Visit. Course panels keep "Or call 0776 417 845" to stay short. `phoneConfirmed` unchanged.
+- Google Map on About & Visit for "72nd Boulevard, Paynesville, Liberia" (site.json `mapQuery`, to be replaced with the exact pin). It is click-to-load: a light placeholder until the visitor taps "Show map", so no Google code, cookies or data cost before that. An "Open in Google Maps" link works without JavaScript. In preview a dashed note asks IPEL for the exact pin.
+- WhatsApp prompt: a non-blocking card, not a modal (it never takes focus). Appears after 7 s, waits while the visitor is typing or has the menu open, once per visit (sessionStorage, no cookies, nothing tracked), not after a WhatsApp link was used, not on the Beauty Salon page. Close, "Not now" and Escape dismiss it. It uses a soft shadow, the one exception to the mockups' no-shadow rule, because a floating card needs to separate from the page.
+- Header is now sticky (with a light frosted background) and has a "Chat on WhatsApp" button on desktop; the phone menu ends with "Chat on WhatsApp" and "Call" buttons. The full institute name shows beside the logo from 1180 px, so the header never crowds.
+- Footer redesigned in three columns: visit (address, directions), call or message (all four numbers, WhatsApp button), explore (page links).
+- About & Visit: landmarks beside the map, then "Talk to us" with WhatsApp and all numbers on a white panel, then the gallery.
+- Anchor links land below the sticky header (scroll-padding-top 88 px).
+- Browser tests run with the prompt dismissed (it would cover what they tap); the prompt has its own tests using Playwright's clock.

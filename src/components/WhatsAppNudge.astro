@@ -1,0 +1,171 @@
+---
+// A friendly prompt that slides up a few seconds after the page opens,
+// inviting the visitor to chat on WhatsApp. It never takes focus or blocks
+// the page, shows once per visit, and stays away once the visitor has
+// already opened WhatsApp. On a course page the message names the course.
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import type { Site } from '../lib/schemas.ts';
+import { buildMessage, telUrl, whatsappUrl } from '../lib/messages.ts';
+
+interface Props {
+  site: Site;
+  course?: string;
+}
+const { site, course } = Astro.props;
+const message = course ? buildMessage({ kind: 'course', course }) : buildMessage({ kind: 'general' });
+const title = course ? 'Ready to ask about this course?' : 'Questions? Chat with us on WhatsApp';
+const text = course
+  ? `Your message about ${course} is written and ready. Send it on WhatsApp and we will reply in chat.`
+  : 'Ask about a course, the beauty salon or training for your staff. Your message is ready to send.';
+---
+
+<div
+  class="nudge"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="nudge-title"
+  aria-describedby="nudge-text"
+  data-nudge
+  hidden
+>
+  <button class="nudge-close" type="button" aria-label="Close" data-nudge-close>
+    <Icon name="close" size={18} />
+  </button>
+  <div class="nudge-head">
+    <span class="nudge-badge" aria-hidden="true">
+      <Icon name="chat" size={22} />
+    </span>
+    <p class="nudge-title" id="nudge-title">
+      {title}
+    </p>
+  </div>
+  <p class="nudge-text" id="nudge-text">
+    {text}
+  </p>
+  <div class="nudge-actions">
+    <Button href={whatsappUrl(site.phoneInternational, message)} icon="chat" whatsapp class="nudge-cta">
+      Chat on WhatsApp
+    </Button>
+    <div class="nudge-secondary">
+      <a class="textlink" href={telUrl(site.phoneInternational)}>
+        Call {site.phoneDisplay}
+      </a>
+      <button class="nudge-later" type="button" data-nudge-close>
+        Not now
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initNudge } from '../scripts/nudge.ts';
+  initNudge();
+</script>
+
+<style>
+  .nudge {
+    position: fixed;
+    z-index: 40;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    max-width: 400px;
+    margin-left: auto;
+    padding: 20px 20px 14px;
+    border-top: 3px solid var(--gold);
+    border-radius: 6px;
+    background: var(--white);
+    box-shadow:
+      0 18px 48px rgba(22, 35, 55, 0.22),
+      0 2px 6px rgba(22, 35, 55, 0.12);
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 320ms var(--ease),
+      transform 320ms var(--ease);
+  }
+  .nudge.is-open {
+    opacity: 1;
+    transform: none;
+  }
+  .nudge-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 36px;
+  }
+  .nudge-badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--mist);
+    color: var(--royal);
+  }
+  .nudge-title {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .nudge-text {
+    margin-top: 10px;
+    color: var(--muted);
+    overflow-wrap: break-word;
+  }
+  .nudge-actions {
+    margin-top: 16px;
+  }
+  .nudge :global(.nudge-cta) {
+    align-self: stretch;
+  }
+  .nudge-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 16px;
+    margin-top: 4px;
+  }
+  .nudge-close,
+  .nudge-later {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+  }
+  .nudge-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .nudge-close:hover,
+  .nudge-later:hover {
+    color: var(--ink);
+    background: var(--mist);
+  }
+  .nudge-later {
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  @media (min-width: 640px) {
+    .nudge {
+      right: 24px;
+      bottom: 24px;
+      left: auto;
+      width: 380px;
+    }
+  }
+</style>

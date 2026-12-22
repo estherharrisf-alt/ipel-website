@@ -1,0 +1,92 @@
+---
+// Class photos with captions. On phones a swipeable row (compact, and photos
+// load only as they are swiped into view); a grid from 640 px.
+import Photo from './Photo.astro';
+import type { PhotoAsset } from '../lib/content.ts';
+
+interface Props {
+  photos: PhotoAsset[];
+  label: string;
+}
+const { photos, label } = Astro.props;
+---
+
+<div class="gallery" role="region" aria-label={label} tabindex="0">
+  <ul role="list">
+    {photos.map((photo) => (
+      <li>
+        <figure>
+          <Photo
+            photo={photo}
+            sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 64vw"
+            widths={[240, 360, 480, 640]}
+          />
+          <figcaption>{photo.caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
+<p class="swipe-hint" aria-hidden="true">
+  Swipe for more photos
+</p>
+
+<style>
+  .gallery {
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .gallery::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery:focus-visible {
+    outline-offset: -3px;
+  }
+  ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 64%;
+    gap: 12px;
+    padding-inline: var(--gutter);
+  }
+  li {
+    scroll-snap-align: start;
+  }
+  figure :global(.photo) {
+    aspect-ratio: 3 / 4;
+    height: auto;
+  }
+  figcaption {
+    padding-top: 8px;
+    font-weight: 600;
+  }
+  .swipe-hint {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (min-width: 640px) {
+    .gallery {
+      margin-inline: 0;
+      overflow: visible;
+    }
+    ul {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 16px;
+      padding-inline: 0;
+    }
+    .swipe-hint {
+      display: none;
+    }
+  }
+  @media (min-width: 960px) {
+    ul {
+      gap: 32px 24px;
+    }
+  }
+</style>

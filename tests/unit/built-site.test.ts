@@ -30,13 +30,22 @@ describe.skipIf(!built)('built site', () => {
 });
 
 describe('phone number', () => {
-  it('is typed only in content/site.json, nowhere else in the source', () => {
+  it('every number is typed only in content/site.json, nowhere else in the source', () => {
     const source = files('src', () => true).concat(
       files('scripts', () => true),
       files('integrations', () => true),
     );
-    const offenders = source.filter((f) => /776\s?417\s?845/.test(readFileSync(f, 'utf8')));
-    expect(offenders).toEqual([]);
-    expect(readFileSync('content/site.json', 'utf8')).toContain('776417845');
+    const site = JSON.parse(readFileSync('content/site.json', 'utf8')) as {
+      phoneInternational: string;
+      otherPhones: { international: string }[];
+    };
+    const numbers = [site.phoneInternational, ...site.otherPhones.map((p) => p.international)];
+    expect(numbers).toHaveLength(4);
+    for (const n of numbers) {
+      const local = n.replace('+231', '');
+      const pattern = new RegExp(local.split('').join('\\s?'));
+      const offenders = source.filter((f) => pattern.test(readFileSync(f, 'utf8')));
+      expect(offenders, n).toEqual([]);
+    }
   });
 });
