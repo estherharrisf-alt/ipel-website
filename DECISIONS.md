@@ -38,3 +38,7 @@ Minor decisions made during the build, one line each.
 - Each page slot names its photo in code and the build checks photos.json lists that page in usedOn, so the launch check always sees every photo shown.
 - Courses keep the order of courses.json (Astro would otherwise sort them by slug).
 - Number of staff is a text field with a numeric keypad (not type=number), with a short error for non-numbers; the phrase is left out until it is a whole number from 1 to 9999.
+- Pressing Enter in a form field opens the same WhatsApp message as the button.
+- The Playwright suite runs on a phone (Pixel 7) and a 1440 px desktop; keyboard-only journeys run on desktop.
+- Astro 7's preview server backgrounds itself by default; tests start it with `--ignore-lock` so it stays in the foreground.
+- Validation messages in schemas.ts use a placeholder instead of a real number, so the phone number appears only in site.json.

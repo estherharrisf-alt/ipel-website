@@ -2,7 +2,7 @@
 
 Status: **approved 22 Dec 2026** (with a design upgrade: cleaner, smoother, better UX than the mockups, within the brand and the spec's wording). Sources: `ipel-website-brief/` (spec wins on scope and wording, mockups on look, `content/` on facts).
 
-Goal: a fast, phone-first, fully static Astro site with 5 page types + 404 (39 pages), WhatsApp and `tel:` enquiries only, a preview mode for IPEL and a live mode that refuses to build with unconfirmed facts. Simple, clean, no extras beyond the brief.
+Goal: a fast, phone-first, fully static Astro site with 5 page types + 404 (38 pages), WhatsApp and `tel:` enquiries only, a preview mode for IPEL and a live mode that refuses to build with unconfirmed facts. Simple, clean, no extras beyond the brief.
 
 ---
 
@@ -132,7 +132,7 @@ Each phase ends with Playwright screenshots in `screenshots/phase-N/`, a compari
 - **Done when:** every screen matches its mockup at all three sizes. Each of the 33 courses is listed once and opens its own page.
 
 ### Phase 2: Enquiries
-- [ ] `buildMessage` + unit tests, live previews, salon and staff training forms, filter in URL, phone menu (Escape, focus return, `aria-expanded`), start-date script
+- [x] `buildMessage` + unit tests, live previews, salon and staff training forms, filter in URL, phone menu (Escape, focus return, `aria-expanded`), start-date script
 - **Done when:** the four journeys work by touch, by keyboard, and with JS off. State screenshots match `states/`.
 
 ### Phase 3: Quality

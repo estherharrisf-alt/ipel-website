@@ -36,7 +36,7 @@ export const siteSchema = z.object({
   phoneDisplay: text,
   phoneInternational: z
     .string()
-    .regex(/^\+\d{8,15}$/, 'Write the number with + and the country code, no spaces, for example +231776417845'),
+    .regex(/^\+\d{8,15}$/, 'Write the number with + and the country code, no spaces, for example +231 then the number'),
   phoneConfirmed: z.boolean(),
   address: z.object({
     road: text,
