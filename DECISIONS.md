@@ -49,3 +49,5 @@ Minor decisions made during the build, one line each.
 - Photos below the first screen load when they come within 200 px of the screen (tiny script) and fade in; with JavaScript off a normal lazy image is used. Chrome's own lazy loading fetches about 1,250 px ahead, which pushed Home to 460 KB before scrolling; now 181 KB.
 - Photo quality WebP 55, widths matched to slot size at 2x (gallery 240/360/480, full-width 480/800/1000).
 - Dropped Lora 600 (used only by the "IPEL" wordmark, now Lora 500) to save 22 KB.
+- Course header is a grid: the royal band is the title cell's background stretched to the screen edges, and the enquiry panel sits in the next column, so it lines up with any title length.
+- UX audit started on the local build while the preview deploy waits for the GitHub repo to be private; it will be repeated on the deployed address.

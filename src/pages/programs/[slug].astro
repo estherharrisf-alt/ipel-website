@@ -43,26 +43,22 @@ const description = course.summary
 
 <BaseLayout title={`${course.title} | IPEL`} description={description} shareImage={`/og/course/${course.slug}.png`}>
   {courseData && <script slot="head" type="application/ld+json" set:html={JSON.stringify(courseData)} />}
-  <div class="course-band">
-    <div class="wrap">
-      <div class="band-copy stack">
-        <nav class="crumb" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href="/programs">Programs</a>
-            </li>
-            <li>
-              <a href={`/programs#${subjectId(course.subject)}`}>{course.subject}</a>
-            </li>
-          </ol>
-        </nav>
-        <h1>{course.title}</h1>
-        <p class="lead">{trackLabel}</p>
-      </div>
+  <div class:list={['wrap', 'course', { 'has-photo': photo }]}>
+    <div class="course-head stack">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <a href="/programs">Programs</a>
+          </li>
+          <li>
+            <a href={`/programs#${subjectId(course.subject)}`}>{course.subject}</a>
+          </li>
+        </ol>
+      </nav>
+      <h1>{course.title}</h1>
+      <p class="lead">{trackLabel}</p>
     </div>
-  </div>
-
-  <div class:list={['wrap', 'course-body', { 'has-photo': photo }]}>
+    <EnquiryPanel course={course} site={site} class="course-aside" />
     <div class="course-main">
       {photo && (
         <Photo
@@ -93,20 +89,29 @@ const description = course.summary
         </section>
       )}
     </div>
-    <EnquiryPanel course={course} site={site} class="course-aside" />
   </div>
 </BaseLayout>
 
 <style>
-  .course-band {
-    background: var(--royal);
-    color: var(--white);
+  /* The royal band is the head cell's background, stretched to the screen
+     edges with a box-shadow and clipped to its own height. On desktop the
+     enquiry panel sits in the next column and overlaps the band, however
+     many lines the title takes. */
+  .course {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 52px;
   }
-  .band-copy {
+  .course-head {
+    position: relative;
     padding-top: 12px;
     padding-bottom: 32px;
+    background: var(--royal);
+    box-shadow: 0 0 0 100vmax var(--royal);
+    clip-path: inset(0 -100vmax);
+    color: var(--white);
   }
-  .course-band .lead {
+  .course-head .lead {
     color: var(--on-royal);
   }
   .crumb ol {
@@ -137,22 +142,14 @@ const description = course.summary
   .crumb a:hover {
     color: var(--white);
   }
-  .course-band h1 {
-    hyphens: manual;
+  .course :global(.course-aside) {
+    margin-top: 24px;
   }
-
-  .course-body {
+  .course-main {
     display: flex;
     flex-direction: column;
     gap: 36px;
-    padding-top: 24px;
-    padding-bottom: 52px;
-  }
-  .course-main {
-    display: contents;
-  }
-  .course-body :global(.course-aside) {
-    order: -1;
+    margin-top: 36px;
   }
   .course-main :global(.course-photo) {
     height: 340px;
@@ -190,30 +187,34 @@ const description = course.summary
   }
 
   @media (min-width: 960px) {
-    .band-copy {
-      width: calc(100% - 472px);
+    .course {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      grid-template-rows: auto 1fr;
+      column-gap: 72px;
+      padding-bottom: 96px;
+    }
+    .course-head {
+      grid-column: 1;
+      grid-row: 1;
       min-height: 330px;
       padding-top: 32px;
       padding-bottom: 56px;
     }
-    .course-body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 400px;
-      gap: 72px;
-      align-items: start;
-      padding-top: 56px;
-      padding-bottom: 96px;
-    }
-    .course-main {
-      display: flex;
-      flex-direction: column;
-      gap: 56px;
-    }
-    .course-body :global(.course-aside) {
-      order: 0;
-      margin-top: -290px;
+    .course :global(.course-aside) {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: start;
+      margin-top: 76px;
       position: sticky;
       top: 24px;
+      z-index: 1;
+    }
+    .course-main {
+      grid-column: 1;
+      grid-row: 2;
+      gap: 56px;
+      margin-top: 56px;
     }
     .course-main :global(.course-photo) {
       height: 500px;
