@@ -1,0 +1,31 @@
+---
+// "Your message, ready to edit" and the WhatsApp text, shaped like a chat bubble.
+// Forms update it as the visitor types; it is announced politely.
+interface Props {
+  message: string;
+  live?: boolean;
+}
+const { message, live = false } = Astro.props;
+---
+
+<div class="preview">
+  <p class="preview-label">Your message, ready to edit</p>
+  <p class="bubble" aria-live={live ? 'polite' : undefined} data-bubble>
+    {message}
+  </p>
+</div>
+
+<style>
+  .preview-label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .bubble {
+    padding: 14px 16px;
+    border-radius: 14px 14px 14px 3px;
+    background: var(--bubble);
+    overflow-wrap: anywhere;
+  }
+</style>

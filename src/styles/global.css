@@ -194,6 +194,10 @@ ol {
   border: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* Things that only work with JavaScript are hidden when it does not run. */
 .no-js .needs-js {
   display: none !important;
@@ -263,6 +267,88 @@ ol {
 }
 .section.tight {
   padding-top: 0;
+}
+
+/* Forms: salon request and staff training */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field label {
+  font-weight: 600;
+}
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--field);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color var(--fast) var(--ease);
+}
+.field input:hover {
+  border-color: var(--ink);
+}
+.field input::placeholder {
+  color: #6b7486;
+  opacity: 1;
+}
+.field input[aria-invalid='true'] {
+  border-color: #a12a2a;
+  border-width: 2px;
+  padding: 9px 13px;
+}
+.field input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  display: block;
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.field-pair .field-error {
+  grid-column: 1 / -1;
+  margin-top: -8px;
+}
+.field-error {
+  display: flex;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #a12a2a;
+}
+.field-error::before {
+  content: '!';
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #a12a2a;
+  color: var(--white);
+  font-size: 13px;
+  line-height: 1;
+}
+.field-error[hidden] {
+  display: none;
+}
+.form-cta {
+  align-self: stretch !important;
 }
 
 /* "To confirm with IPEL" note, preview only */

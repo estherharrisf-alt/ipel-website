@@ -1,0 +1,60 @@
+---
+// Staff training enquiry. Nothing is submitted: the fields shape a WhatsApp
+// message. Without JavaScript the fields are hidden and the button opens
+// WhatsApp with the basic message.
+import Button from './Button.astro';
+import MessagePreview from './MessagePreview.astro';
+import type { Site } from '../lib/schemas.ts';
+import { LIMITS, buildMessage, whatsappUrl } from '../lib/messages.ts';
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+const message = buildMessage({ kind: 'staff' });
+---
+
+<form class="form" data-form="staff" data-phone={site.phoneInternational} novalidate>
+  <div class="field needs-js">
+    <label for="staff-topic">Topic</label>
+    <input
+      id="staff-topic"
+      name="topic"
+      type="text"
+      maxlength={LIMITS.topic}
+      autocomplete="off"
+      placeholder="For example, customer service"
+    />
+  </div>
+  <div class="field-pair needs-js">
+    <div class="field">
+      <label for="staff-size">Number of staff</label>
+      <input
+        id="staff-size"
+        name="size"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength={LIMITS.size}
+        autocomplete="off"
+        aria-describedby="staff-size-error"
+      />
+    </div>
+    <div class="field">
+      <label for="staff-venue">Preferred venue</label>
+      <input id="staff-venue" name="venue" type="text" maxlength={LIMITS.venue} autocomplete="off" />
+    </div>
+    <p class="field-error" id="staff-size-error" data-error="size" hidden>
+      Use numbers only, for example 12.
+    </p>
+  </div>
+  <MessagePreview message={message} live />
+  <Button href={whatsappUrl(site.phoneInternational, message)} icon="chat" whatsapp data-wa class="form-cta">
+    Ask About Staff Training
+  </Button>
+</form>
+
+<script>
+  import { initForms } from '../scripts/forms.ts';
+  initForms();
+</script>

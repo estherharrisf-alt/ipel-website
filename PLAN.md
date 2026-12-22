@@ -128,7 +128,7 @@ Each phase ends with Playwright screenshots in `screenshots/phase-N/`, a compari
 - **Done when:** header and footer match the mockups at 390, 834 and 1440. A broken `courses.json` fails the build with a clear message.
 
 ### Phase 1: Pages
-- [ ] Home, Programs (all 33, grouped), course template (photo and text-only), Beauty Salon, About & Visit, 404
+- [x] Home, Programs (all 33, grouped), course template (photo and text-only), Beauty Salon, About & Visit, 404
 - **Done when:** every screen matches its mockup at all three sizes. Each of the 33 courses is listed once and opens its own page.
 
 ### Phase 2: Enquiries

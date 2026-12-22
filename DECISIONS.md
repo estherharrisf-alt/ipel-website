@@ -27,3 +27,14 @@ Minor decisions made during the build, one line each.
 - `npm audit` reports moderate issues in svgo, a build-time dependency of Astro; nothing from it is shipped to visitors.
 - Photos and screenshots stay out of git (`.gitignore`) until the GitHub repo is private; GitHub refused a settings change from this session.
 - Site files are committed locally but not pushed while the repo is public: the content files hold internal team notes and unconfirmed contact details.
+- Home: a short gold rule above the headline, and each subject shows its number of courses (counted from courses.json).
+- Link rows (subjects, courses) carry a quiet arrow that moves on hover, so they read as links at a glance.
+- Programs filter buttons show course counts from 480 px wide; hidden on narrower phones to avoid crowding.
+- Course pages: the breadcrumb subject links to its section on Programs; on desktop the enquiry panel stays in view while scrolling.
+- Course start dates show the year ("Saturday 9 January 2027"); salon dates follow the spec ("Saturday 9 January").
+- Details line above a course's list: none filled keeps the mockup wording; some filled says what is known and what admissions will give; all filled says "Here are the details of the next class."
+- The selected salon service shows a tick as well as the fill, so the choice is not shown by color alone.
+- "Request an Appointment" on Home links to the form itself (/beauty-salon#request); "Get directions" links to the landmarks (/about#finding-the-campus).
+- Each page slot names its photo in code and the build checks photos.json lists that page in usedOn, so the launch check always sees every photo shown.
+- Courses keep the order of courses.json (Astro would otherwise sort them by slug).
+- Number of staff is a text field with a numeric keypad (not type=number), with a short error for non-numbers; the phrase is left out until it is a whole number from 1 to 9999.

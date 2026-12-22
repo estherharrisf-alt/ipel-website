@@ -1,0 +1,93 @@
+---
+// Course enquiry panel: optional details (Starts, Length, Venue), the message
+// preview, the WhatsApp button and a call link. A start date that has passed
+// is never shown: checked here at build time and again in the browser.
+import Button from './Button.astro';
+import MessagePreview from './MessagePreview.astro';
+import type { Course, Site } from '../lib/schemas.ts';
+import { buildMessage, telUrl, whatsappUrl } from '../lib/messages.ts';
+import { formatDay, isUpcoming } from '../lib/dates.ts';
+import { detailsLine } from '../lib/panel.ts';
+import { BUILD_TODAY } from '../lib/content.ts';
+
+interface Props {
+  course: Course;
+  site: Site;
+  class?: string;
+}
+const { course, site, class: className } = Astro.props;
+
+const start = course.startDate && isUpcoming(course.startDate, BUILD_TODAY) ? course.startDate : null;
+const details = [
+  start && { key: 'start', label: 'Starts', value: formatDay(start, { withYear: true }) },
+  course.duration && { key: 'length', label: 'Length', value: course.duration },
+  course.venue && { key: 'venue', label: 'Venue', value: course.venue },
+].filter(Boolean) as { key: string; label: string; value: string }[];
+const missing = [!start && 'start date', !course.duration && 'length', !course.venue && 'venue'].filter(
+  Boolean,
+) as string[];
+
+const message = buildMessage({ kind: 'course', course: course.title });
+---
+
+<aside class:list={['panel', 'enquiry', className]} aria-labelledby="enquiry-title" data-enquiry>
+  <div>
+    <h2 class="small" id="enquiry-title">
+      Ask about the next class
+    </h2>
+    <p class="muted" data-details-line data-missing={missing.join('|')}>
+      {detailsLine(missing)}
+    </p>
+  </div>
+  {details.length > 0 && (
+    <dl class="details" data-details>
+      {details.map((d) => (
+        <div class="detail" data-detail={d.key} data-start-date={d.key === 'start' ? start : undefined}>
+          <dt>{d.label}</dt>
+          <dd>{d.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  <MessagePreview message={message} />
+  <Button href={whatsappUrl(site.phoneInternational, message)} icon="chat" whatsapp class="enquiry-cta">
+    Ask About This Course
+  </Button>
+  <a class="textlink call" href={telUrl(site.phoneInternational)}>
+    Or call {site.phoneDisplay}
+  </a>
+</aside>
+
+<style>
+  .details {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .detail {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .detail dt {
+    color: var(--muted);
+  }
+  .detail dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .enquiry :global(.enquiry-cta) {
+    align-self: stretch;
+  }
+  .call {
+    align-self: flex-start;
+    margin-top: -6px;
+  }
+</style>
+
+<script>
+  import { initStartDates } from '../scripts/start-date.ts';
+  initStartDates();
+</script>

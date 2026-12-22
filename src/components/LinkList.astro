@@ -1,0 +1,73 @@
+---
+// A list of links (subjects or courses) with hairlines and a quiet arrow.
+interface Props {
+  links: { href: string; label: string; meta?: string }[];
+  variant?: 'top' | 'bottom';
+  class?: string;
+}
+const { links, variant = 'top', class: className } = Astro.props;
+---
+
+<ul class:list={['linklist', variant, className]} role="list">
+  {links.map((link) => (
+    <li>
+      <a href={link.href}>
+        <span class="label">{link.label}</span>
+        {link.meta && <span class="meta">{link.meta}</span>}
+        <svg class="chev" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path
+            d="M7.5 4.5l5.5 5.5-5.5 5.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .linklist a {
+    gap: 12px;
+    transition:
+      color var(--fast) var(--ease),
+      background-color var(--fast) var(--ease);
+  }
+  .linklist a:hover {
+    text-decoration: none;
+  }
+  .label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .linklist a:hover .label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .meta {
+    flex: none;
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .chev {
+    flex: none;
+    color: var(--royal);
+    opacity: 0.55;
+    transition:
+      transform var(--fast) var(--ease),
+      opacity var(--fast) var(--ease);
+  }
+  .linklist a:hover .chev,
+  .linklist a:focus-visible .chev {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+  .bottom a {
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+</style>

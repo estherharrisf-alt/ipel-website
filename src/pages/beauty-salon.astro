@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkList from '../components/LinkList.astro';
+import Photo from '../components/Photo.astro';
+import SalonForm from '../components/SalonForm.astro';
+import { getAvailableServices, getPhotoFor, getPublishedCourses, getSite } from '../lib/content.ts';
+
+const site = await getSite();
+const services = await getAvailableServices();
+const beautyCourses = (await getPublishedCourses()).filter((c) => c.subject === 'Beauty & Cosmetology');
+const [main, second, third] = await Promise.all([
+  getPhotoFor('salon', '01_Makeup-Practice.jpg'),
+  getPhotoFor('salon', '09_Hair-Styling-Practice.jpg'),
+  getPhotoFor('salon', '10_Braiding-Practice.jpg'),
+]);
+const { road, near, behind, city } = site.address;
+---
+
+<BaseLayout
+  title="Beauty Salon | IPEL"
+  description="The IPEL Beauty Salon in Paynesville is open to clients. Choose makeup, hair styling, braiding or nails and request an appointment on WhatsApp."
+  shareImage="/og/beauty-salon.png"
+>
+  <div class="wrap salon">
+    <div class="stack salon-head">
+      <h1>IPEL Beauty Salon</h1>
+      <p class="lead muted">Open to clients in Paynesville.</p>
+    </div>
+    <SalonForm site={site} services={services} />
+    <div class="salon-photos">
+      <Photo
+        photo={main}
+        class="main"
+        sizes="(min-width: 1280px) 460px, (min-width: 960px) 35vw, (min-width: 640px) 60vw, 100vw"
+      />
+      <Photo photo={second} sizes="(min-width: 960px) 260px, (min-width: 640px) 38vw, 50vw" widths={[320, 480, 640]} />
+      <Photo photo={third} sizes="(min-width: 960px) 260px, (min-width: 640px) 38vw, 50vw" widths={[320, 480, 640]} />
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap section info">
+      <section aria-labelledby="learn-title">
+        <h2 class="small" id="learn-title">
+          Learn beauty at IPEL
+        </h2>
+        <LinkList links={beautyCourses.map((c) => ({ href: `/programs/${c.slug}`, label: c.title }))} />
+      </section>
+      <section class="stack" aria-labelledby="find-title">
+        <h2 class="small" id="find-title">
+          Where to find us
+        </h2>
+        <p class="muted">
+          {road}, near {near}, behind {behind}, {city}
+        </p>
+        <a class="textlink" href="/about#finding-the-campus">
+          Get directions
+        </a>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .salon {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+  .salon-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .salon-photos :global(.photo) {
+    height: 210px;
+  }
+  .salon-photos :global(.main) {
+    grid-column: 1 / -1;
+    height: 330px;
+  }
+  .info {
+    display: grid;
+    gap: 40px;
+  }
+  .info h2 {
+    margin-bottom: 16px;
+  }
+  .info .stack h2 {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 640px) {
+    .salon-photos {
+      grid-template-columns: 1.6fr 1fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      height: 540px;
+    }
+    .salon-photos :global(.photo) {
+      height: 100%;
+      min-height: 0;
+    }
+    .salon-photos :global(.main) {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      height: 100%;
+    }
+    .info {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .salon {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 440px;
+      gap: 40px 72px;
+      padding-top: 64px;
+      padding-bottom: 72px;
+      align-items: start;
+    }
+    .salon-head,
+    .salon-photos {
+      grid-column: 1;
+    }
+    .salon :global(.salon-form) {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+    .info {
+      gap: 80px;
+    }
+    .band .section {
+      padding-block: 64px;
+    }
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+// All / Vocational / Professional. Hidden until JavaScript runs, so with
+// JavaScript off every course shows and no dead control is on screen.
+import type { TrackGroup } from '../lib/content.ts';
+
+interface Props {
+  groups: TrackGroup[];
+}
+const { groups } = Astro.props;
+const total = groups.reduce((n, g) => n + g.subjects.reduce((m, s) => m + s.courses.length, 0), 0);
+const counts = Object.fromEntries(groups.map((g) => [g.track, g.subjects.reduce((m, s) => m + s.courses.length, 0)]));
+const options = [
+  { track: 'all', label: 'All', count: total },
+  { track: 'vocational', label: 'Vocational', count: counts.vocational ?? 0 },
+  { track: 'professional', label: 'Professional', count: counts.professional ?? 0 },
+];
+---
+
+<div class="filter" role="group" aria-label="Show programs" data-filter hidden>
+  {options.map((o) => (
+    <button type="button" data-track={o.track} aria-pressed={o.track === 'all' ? 'true' : 'false'}>
+      {o.label}
+      <span class="count">
+        {o.count}
+        <span class="visually-hidden"> courses</span>
+      </span>
+    </button>
+  ))}
+</div>
+
+<script>
+  import { initFilter } from '../scripts/filter.ts';
+  initFilter();
+</script>
+
+<style>
+  .filter {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 6px;
+    background: var(--filter-track);
+  }
+  .filter[hidden] {
+    display: none;
+  }
+  button {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--royal);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+  button:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  button[aria-pressed='true'] {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .count {
+    min-width: 24px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(16, 55, 128, 0.1);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+  }
+  button[aria-pressed='true'] .count {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  @media (max-width: 479px) {
+    .count {
+      display: none;
+    }
+  }
+  @media (min-width: 640px) {
+    .filter {
+      align-self: flex-start;
+    }
+    button {
+      padding: 0 20px;
+    }
+  }
+  @media (min-width: 960px) {
+    .filter {
+      align-self: flex-end;
+    }
+  }
+</style>

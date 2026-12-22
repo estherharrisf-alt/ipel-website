@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkList from '../../components/LinkList.astro';
+import ProgramFilter from '../../components/ProgramFilter.astro';
+import StaffTrainingForm from '../../components/StaffTrainingForm.astro';
+import { TRACK_LABELS } from '../../lib/schemas.ts';
+import { getPublishedCourses, getSite, groupCourses } from '../../lib/content.ts';
+
+const site = await getSite();
+const groups = groupCourses(await getPublishedCourses());
+---
+
+<BaseLayout
+  title="Programs | IPEL"
+  description="Every IPEL course in one list: beauty, fashion, catering, crafts, banking, security and hospitality. Choose a course and ask about the next class on WhatsApp."
+  shareImage="/og/programs.png"
+>
+  <div class="wrap">
+    <div class="programs-head">
+      <div class="stack">
+        <h1>Programs</h1>
+        <p class="lead muted">Choose a course to see what it covers and ask about the next class.</p>
+      </div>
+      <ProgramFilter groups={groups} />
+    </div>
+
+    {groups.map((group) => (
+      <section class="track" data-track={group.track} aria-labelledby={`track-${group.track}`}>
+        <h2 id={`track-${group.track}`}>{TRACK_LABELS[group.track]}</h2>
+        {group.subjects.map((s) => (
+          <div class="subject" id={s.id}>
+            <h3>{s.subject}</h3>
+            <LinkList
+              variant="bottom"
+              class="course-links"
+              links={s.courses.map((c) => ({ href: `/programs/${c.slug}`, label: c.title }))}
+            />
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+
+  <section class="band" id="staff-training" aria-labelledby="staff-title">
+    <div class="wrap section staff">
+      <div class="stack">
+        <h2 id="staff-title">Training for your staff</h2>
+        <p class="muted">
+          We run in-house sessions for organizations. Fill in what you know and we will reply on WhatsApp.
+        </p>
+      </div>
+      <StaffTrainingForm site={site} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .programs-head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 32px;
+    padding-bottom: 36px;
+  }
+  .track {
+    padding-bottom: 44px;
+  }
+  .track h2 {
+    margin-bottom: 16px;
+  }
+  .subject {
+    padding: 18px 0 20px;
+    border-top: 2px solid var(--gold);
+    scroll-margin-top: 16px;
+  }
+  .subject h3 {
+    padding-bottom: 8px;
+    font-size: 19px;
+  }
+  .staff {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .subject :global(.course-links) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 32px;
+    }
+    .staff {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .programs-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 64px;
+      padding-bottom: 56px;
+    }
+    .programs-head .lead {
+      max-width: 480px;
+    }
+    .track {
+      padding-bottom: 72px;
+    }
+    .track h2 {
+      margin-bottom: 24px;
+    }
+    .subject {
+      display: grid;
+      grid-template-columns: 1fr 2.4fr;
+      gap: 48px;
+      padding: 24px 0;
+    }
+    .subject h3 {
+      padding: 12px 0 0;
+      font-size: 20px;
+    }
+    .subject :global(.course-links) {
+      column-gap: 40px;
+    }
+    .staff {
+      gap: 80px;
+    }
+    .band .section {
+      padding-block: 64px;
+    }
+  }
+</style>

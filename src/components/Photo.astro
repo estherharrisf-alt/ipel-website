@@ -1,0 +1,38 @@
+---
+// A class photo: responsive WebP, cropped with object-fit around the focus
+// point from content/photos.json. Lazy unless it is on the first screen.
+import { Image } from 'astro:assets';
+import type { PhotoAsset } from '../lib/content.ts';
+
+interface Props {
+  photo: PhotoAsset;
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+  widths?: number[];
+}
+
+const { photo, sizes, class: className, eager = false, widths = [400, 640, 960] } = Astro.props;
+---
+
+<Image
+  src={photo.src}
+  alt={photo.alt}
+  widths={widths}
+  sizes={sizes}
+  format="webp"
+  quality={68}
+  class:list={['photo', className]}
+  style={`object-position: ${photo.focus}`}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding={eager ? 'sync' : 'async'}
+/>
+
+<style>
+  .photo {
+    width: 100%;
+    object-fit: cover;
+    background: var(--mist);
+  }
+</style>

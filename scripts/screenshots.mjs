@@ -33,11 +33,18 @@ for (const [device, viewport] of Object.entries(sizes)) {
   for (const [name, path] of Object.entries(pages)) {
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.evaluate(async () => {
-      // Load lazy images before the shot.
-      for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
-      await Promise.all(
+      // Scroll through the page so lazy images load, then return to the top.
+      const step = window.innerHeight / 2;
+      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      window.scrollTo(0, 0);
+      // Hidden images (display: none) never load, so wait at most 3 seconds.
+      const loaded = Promise.all(
         [...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))),
       );
+      await Promise.race([loaded, new Promise((r) => setTimeout(r, 3000))]);
       await document.fonts.ready;
     });
     const height = await page.evaluate(() => document.documentElement.scrollHeight);

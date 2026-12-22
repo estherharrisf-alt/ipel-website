@@ -1,0 +1,211 @@
+---
+// One template for every published course. Works with and without a photo.
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnquiryPanel from '../../components/EnquiryPanel.astro';
+import LinkList from '../../components/LinkList.astro';
+import Photo from '../../components/Photo.astro';
+import { TRACK_LABELS, type Course } from '../../lib/schemas.ts';
+import { getPhoto, getPublishedCourses, getSite, isPreview, subjectId } from '../../lib/content.ts';
+
+export const getStaticPaths = (async () => {
+  const courses = await getPublishedCourses();
+  return courses.map((course) => ({
+    params: { slug: course.slug },
+    props: { course, related: courses.filter((c) => c.subject === course.subject && c.slug !== course.slug) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  course: Course;
+  related: Course[];
+}
+const { course, related } = Astro.props;
+const site = await getSite();
+const preview = isPreview(site);
+const photo = course.photo ? await getPhoto(course.photo) : null;
+const hasDetails = Boolean(course.summary) || course.topics.length > 0;
+const trackLabel = TRACK_LABELS[course.track];
+const description = course.summary
+  ? course.summary
+  : `${course.title}, ${trackLabel.toLowerCase()} at the Institute of Professional Education, Liberia. Ask about the next class on WhatsApp.`;
+---
+
+<BaseLayout title={`${course.title} | IPEL`} description={description} shareImage={`/og/course/${course.slug}.png`}>
+  <div class="course-band">
+    <div class="wrap">
+      <div class="band-copy stack">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <a href="/programs">Programs</a>
+            </li>
+            <li>
+              <a href={`/programs#${subjectId(course.subject)}`}>{course.subject}</a>
+            </li>
+          </ol>
+        </nav>
+        <h1>{course.title}</h1>
+        <p class="lead">{trackLabel}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class:list={['wrap', 'course-body', { 'has-photo': photo }]}>
+    <div class="course-main">
+      {photo && (
+        <Photo
+          photo={photo}
+          eager
+          class="course-photo"
+          sizes="(min-width: 1280px) 768px, (min-width: 960px) calc(100vw - 552px), 100vw"
+        />
+      )}
+      {(hasDetails || preview) && (
+        <section aria-labelledby="cover-title">
+          <h2 id="cover-title">What you will cover</h2>
+          {course.summary && <p class="summary">{course.summary}</p>}
+          {course.topics.length > 0 && (
+            <ul class="topics" role="list">
+              {course.topics.map((topic) => (
+                <li>{topic}</li>
+              ))}
+            </ul>
+          )}
+          {!hasDetails && <p class="todo">To confirm with IPEL: a short summary and the topics for this course.</p>}
+        </section>
+      )}
+      {related.length > 0 && (
+        <section aria-labelledby="more-title">
+          <h2 id="more-title">More in {course.subject}</h2>
+          <LinkList links={related.map((c) => ({ href: `/programs/${c.slug}`, label: c.title }))} />
+        </section>
+      )}
+    </div>
+    <EnquiryPanel course={course} site={site} class="course-aside" />
+  </div>
+</BaseLayout>
+
+<style>
+  .course-band {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .band-copy {
+    padding-top: 12px;
+    padding-bottom: 32px;
+  }
+  .course-band .lead {
+    color: var(--on-royal);
+  }
+  .crumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 10px;
+    font-size: 15px;
+  }
+  .crumb li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .crumb li + li::before {
+    content: '/';
+    color: var(--on-royal);
+  }
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+  }
+  .crumb li + li a {
+    color: var(--on-royal);
+  }
+  .crumb a:hover {
+    color: var(--white);
+  }
+  .course-band h1 {
+    hyphens: manual;
+  }
+
+  .course-body {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-top: 24px;
+    padding-bottom: 52px;
+  }
+  .course-main {
+    display: contents;
+  }
+  .course-body :global(.course-aside) {
+    order: -1;
+  }
+  .course-main :global(.course-photo) {
+    height: 340px;
+  }
+  .course-main h2 {
+    margin-bottom: 16px;
+  }
+  .summary {
+    max-width: 65ch;
+    font-size: 17px;
+  }
+  .topics {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .topics li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .topics li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 10px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  @media (min-width: 640px) {
+    .course-main :global(.course-photo) {
+      height: 460px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .band-copy {
+      width: calc(100% - 472px);
+      min-height: 330px;
+      padding-top: 32px;
+      padding-bottom: 56px;
+    }
+    .course-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      gap: 72px;
+      align-items: start;
+      padding-top: 56px;
+      padding-bottom: 96px;
+    }
+    .course-main {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .course-body :global(.course-aside) {
+      order: 0;
+      margin-top: -290px;
+      position: sticky;
+      top: 24px;
+    }
+    .course-main :global(.course-photo) {
+      height: 500px;
+    }
+  }
+</style>

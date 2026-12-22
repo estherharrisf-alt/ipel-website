@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { getSite } from '../lib/content.ts';
+import { buildMessage, whatsappUrl } from '../lib/messages.ts';
+
+const site = await getSite();
+---
+
+<BaseLayout
+  title="Page not found | IPEL"
+  description="This page could not be found. Every IPEL course is listed under Programs."
+  shareImage="/og/home.png"
+>
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <h1 id="lost-title">We can't find that page</h1>
+    <p class="lead muted">The link may be old, or typed wrongly. Every course is listed under Programs.</p>
+    <Button href="/programs">See All Programs</Button>
+    <a
+      class="textlink"
+      href={whatsappUrl(site.phoneInternational, buildMessage({ kind: 'general' }))}
+      target="_blank"
+      rel="noopener"
+    >
+      Ask us on WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span>
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+  @media (min-width: 960px) {
+    .lost {
+      padding-top: 120px;
+      padding-bottom: 160px;
+    }
+  }
+</style>

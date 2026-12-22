@@ -1,0 +1,137 @@
+---
+// Salon appointment request. It only writes a WhatsApp message: nothing is
+// booked here, and the note beside the button says so.
+import Button from './Button.astro';
+import MessagePreview from './MessagePreview.astro';
+import type { SalonService, Site } from '../lib/schemas.ts';
+import { buildMessage, whatsappUrl } from '../lib/messages.ts';
+import { BUILD_TODAY } from '../lib/content.ts';
+
+interface Props {
+  site: Site;
+  services: SalonService[];
+}
+const { site, services } = Astro.props;
+const choices = [
+  ...services.map((s) => ({ label: s.name, value: s.messageName })),
+  { label: 'Something else', value: '' },
+];
+// Without JavaScript the choices are hidden, so the link carries the basic message.
+const message = buildMessage({ kind: 'salon', today: BUILD_TODAY });
+---
+
+<form class="panel salon-form" id="request" data-form="salon" data-phone={site.phoneInternational} novalidate>
+  <h2 class="small">Request an appointment</h2>
+  <fieldset class="chips needs-js">
+    <legend>Service</legend>
+    <div class="chip-row">
+      {choices.map((choice, i) => (
+        <label class="chip">
+          <input type="radio" name="service" value={choice.value} checked={i === 0} />
+          <span>
+            <svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path
+                d="M4 10.5l4 4 8-9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            {choice.label}
+          </span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="field needs-js">
+    <label for="salon-day">Preferred date (optional)</label>
+    <input id="salon-day" name="day" type="date" min={BUILD_TODAY} aria-describedby="salon-day-error" />
+    <p class="field-error" id="salon-day-error" data-error="day" hidden>
+      Choose today or a later date.
+    </p>
+  </div>
+  <MessagePreview message={message} live />
+  <div class="stack">
+    <Button href={whatsappUrl(site.phoneInternational, message)} icon="chat" whatsapp data-wa class="form-cta">
+      Request on WhatsApp
+    </Button>
+    <p class="note">This is a request. The salon confirms your time in chat.</p>
+  </div>
+</form>
+
+<style>
+  .chips {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .chips legend {
+    padding: 0;
+    font-weight: 600;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .chip {
+    position: relative;
+  }
+  .chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--royal);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--royal);
+    font-weight: 600;
+    transition:
+      background-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+  .tick {
+    display: none;
+    flex: none;
+    margin-left: -4px;
+  }
+  .chip input:hover + span {
+    background: var(--mist);
+  }
+  .chip input:checked + span {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .chip input:checked + span .tick {
+    display: block;
+  }
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--white);
+  }
+  .note {
+    font-size: 15px;
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import { initForms } from '../scripts/forms.ts';
+  initForms();
+</script>

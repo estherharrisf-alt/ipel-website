@@ -1,13 +1,269 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import LinkList from '../components/LinkList.astro';
+import Photo from '../components/Photo.astro';
+import { TRACK_LABELS } from '../lib/schemas.ts';
+import { getPhotoFor, getPublishedCourses, groupCourses } from '../lib/content.ts';
+
+const groups = groupCourses(await getPublishedCourses());
+const count = (n: number) => `${n} ${n === 1 ? 'course' : 'courses'}`;
+
+const [heroMain, heroSecond, salonPhoto] = await Promise.all([
+  getPhotoFor('home', '03_Catering-Presentation.jpg'),
+  getPhotoFor('home', '05_Tailoring-Class.jpg'),
+  getPhotoFor('home', '01_Makeup-Practice.jpg'),
+]);
+// Captions name what is shown, never the people.
+const gallery = await Promise.all(
+  [
+    ['07_Pastry-Practice.jpg', 'Pastry'],
+    ['04_Tie-Dye-Fabrics.jpg', 'Tie-dye fabrics'],
+    ['08_Craft-Workshop.jpg', 'Craft workshop'],
+    ['06_Ribbon-Decoration.jpg', 'Ribbon decoration'],
+  ].map(async ([file, caption]) => ({ photo: await getPhotoFor('home', file!), caption })),
+);
 ---
 
 <BaseLayout
   title="IPEL | Vocational and professional training in Liberia"
-  description="Phase 0 shell."
+  description="Vocational and professional courses in Paynesville, staff training for organizations, and the IPEL Beauty Salon. Ask about the next class on WhatsApp."
   shareImage="/og/home.png"
 >
-  <section class="wrap section">
-    <h1>Foundations</h1>
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="rule" aria-hidden="true"></span>
+        <h1>Vocational and professional training in Liberia</h1>
+        <p class="lead">Find your course, then ask us on WhatsApp when the next class begins.</p>
+        <div class="hero-actions">
+          <Button href="/programs" variant="on-royal">
+            Explore Programs
+          </Button>
+          <Button href="/beauty-salon" variant="on-royal-outline">
+            Visit the Beauty Salon
+          </Button>
+        </div>
+      </div>
+      <div class="hero-photos">
+        <Photo photo={heroMain} eager sizes="(min-width: 960px) 25vw, (min-width: 640px) 50vw, 100vw" />
+        <Photo photo={heroSecond} class="second" sizes="(min-width: 960px) 25vw, 1px" widths={[400, 640]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="learn-title">
+    <h2 id="learn-title">What would you like to learn?</h2>
+    <div class="subjects">
+      {groups.map((group) => (
+        <div class="subject-col">
+          <h3>{TRACK_LABELS[group.track]}</h3>
+          <LinkList
+            links={group.subjects.map((s) => ({
+              href: `/programs#${s.id}`,
+              label: s.subject,
+              meta: count(s.courses.length),
+            }))}
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section tight" aria-labelledby="classes-title">
+    <h2 id="classes-title">From our classes</h2>
+    <div class="gallery">
+      {gallery.map(({ photo, caption }) => (
+        <figure>
+          <Photo
+            photo={photo}
+            sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw"
+            widths={[320, 480, 640]}
+          />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section tight" aria-labelledby="salon-title">
+    <div class="split">
+      <Photo photo={salonPhoto} class="split-photo" sizes="(min-width: 1280px) 600px, (min-width: 640px) 50vw, 100vw" />
+      <div class="stack">
+        <h2 id="salon-title">The salon is open to clients</h2>
+        <p class="lead muted">Tell us the service and the day you want. We confirm your time in chat.</p>
+        <Button href="/beauty-salon#request">Request an Appointment</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="staff-title">
+    <div class="wrap section band-row">
+      <div class="stack">
+        <h2 id="staff-title">Training for your staff</h2>
+        <p class="muted">We run in-house sessions for organizations. Tell us the topic and the size of your team.</p>
+      </div>
+      <Button href="/programs#staff-training" variant="outline">
+        Ask About Staff Training
+      </Button>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    background: var(--royal);
+    color: var(--white);
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 36px var(--gutter) 32px;
+  }
+  .rule {
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+  }
+  .hero-copy .lead {
+    max-width: 460px;
+    color: var(--on-royal);
+  }
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .hero-photos :global(.photo) {
+    height: 400px;
+  }
+  .hero-photos :global(.second) {
+    display: none;
+  }
+
+  .subjects {
+    display: grid;
+    gap: 28px;
+    margin-top: 24px;
+  }
+  .subject-col h3 {
+    padding: 12px 0;
+    border-top: 2px solid var(--gold);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    margin-top: 24px;
+  }
+  .gallery :global(.photo) {
+    aspect-ratio: 3 / 4;
+    height: auto;
+  }
+  .gallery figcaption {
+    padding-top: 8px;
+    font-weight: 600;
+  }
+
+  .split {
+    display: grid;
+    gap: 24px;
+  }
+  .split :global(.split-photo) {
+    height: 380px;
+  }
+  .band-row {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero-copy {
+      justify-content: center;
+      padding: 48px var(--gutter);
+    }
+    .hero-photos :global(.photo) {
+      height: 100%;
+      min-height: 560px;
+    }
+    .subjects {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .split {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .split :global(.split-photo) {
+      height: 420px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hero-copy {
+      gap: 24px;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      padding: 64px 56px 64px var(--gutter);
+    }
+    .hero-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .hero-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero-photos :global(.photo),
+    .hero-photos :global(.second) {
+      display: block;
+      height: 620px;
+      min-height: 0;
+    }
+    .subjects {
+      gap: 80px;
+      margin-top: 36px;
+    }
+    .subjects :global(.linklist a) {
+      font-size: 21px;
+    }
+    .gallery {
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .split {
+      gap: 80px;
+    }
+    .split :global(.split-photo) {
+      height: 520px;
+    }
+    .band .section {
+      padding-block: 64px;
+    }
+    .band-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+    }
+    .band-row :global(.btn) {
+      align-self: center;
+      flex: none;
+    }
+  }
+</style>

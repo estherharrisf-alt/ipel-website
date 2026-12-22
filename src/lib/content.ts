@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { SUBJECTS, TRACKS, type Course, type Photo, type Site, type Track } from './schemas.ts';
 import { todayInZone } from './dates.ts';
+import courseOrder from '../../content/courses.json';
 
 /** Liberia's time zone, used for "today" at build time. */
 export const BUILD_TODAY = todayInZone('Africa/Monrovia');
@@ -15,8 +16,13 @@ export async function getSite(): Promise<Site> {
 
 export const isPreview = (site: Site) => site.mode === 'preview';
 
+/** Published courses, in the order of content/courses.json. */
 export async function getPublishedCourses(): Promise<Course[]> {
-  return (await getCollection('courses')).map((e) => e.data).filter((c) => c.published);
+  const order = new Map(courseOrder.map((c, i) => [c.slug, i]));
+  return (await getCollection('courses'))
+    .map((e) => e.data)
+    .filter((c) => c.published)
+    .sort((a, b) => (order.get(a.slug) ?? 0) - (order.get(b.slug) ?? 0));
 }
 
 export async function getAvailableServices() {
@@ -73,10 +79,16 @@ export async function getPhoto(file: string): Promise<PhotoAsset> {
   return { ...entry.data, src: image.default };
 }
 
-/** Photos listed in photos.json for a page ("home", "salon", "about"), in file order. */
-export async function getPhotosFor(place: string): Promise<PhotoAsset[]> {
-  const entries = (await getCollection('photos')).filter((e) => e.data.usedOn.includes(place));
-  return Promise.all(entries.map((e) => getPhoto(e.data.file)));
+/**
+ * A photo for a page slot. The build stops if photos.json does not list the
+ * page in the photo's usedOn, so the launch check always sees every photo used.
+ */
+export async function getPhotoFor(place: 'home' | 'salon' | 'about', file: string): Promise<PhotoAsset> {
+  const photo = await getPhoto(file);
+  if (!photo.usedOn.includes(place)) {
+    throw new Error(`${file} is shown on "${place}" but content/photos.json does not list "${place}" in its usedOn`);
+  }
+  return photo;
 }
 
 const brandCrest = import.meta.glob<{ default: ImageMetadata }>('/src/assets/brand/*.{png,jpg,svg,webp}', {
