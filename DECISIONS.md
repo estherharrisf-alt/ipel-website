@@ -25,7 +25,7 @@ Minor decisions made during the build, one line each.
 - Added a "Skip to content" link for keyboard users.
 - Share-image URLs use `siteUrl`, or Vercel's production address while there is no domain.
 - `npm audit` reports moderate issues in svgo, a build-time dependency of Astro; nothing from it is shipped to visitors.
-- Photos and screenshots stay out of git (`.gitignore`) until the GitHub repo is private; GitHub refused a settings change from this session.
+- Photos are in git (IPEL confirms the students consented to their use, 22 Dec 2026); the `consent` values in photos.json stay as they are until you change them or ask me to. Screenshots stay out of git to keep the repo small.
 - Site files are committed locally but not pushed while the repo is public: the content files hold internal team notes and unconfirmed contact details.
 - Home: a short gold rule above the headline, and each subject shows its number of courses (counted from courses.json).
 - Link rows (subjects, courses) carry a quiet arrow that moves on hover, so they read as links at a glance.

@@ -9,7 +9,5 @@ playwright-report/
 # Brief folder stays local: reference only, never served.
 ipel-website-brief/
 
-# Until the GitHub repo is private: class photos (no consent yet) and
-# screenshots that show them must not be published through git.
-src/assets/photos/
+# Screenshots are working files for review, kept out of git to keep the repo small.
 screenshots/
