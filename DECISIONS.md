@@ -51,3 +51,6 @@ Minor decisions made during the build, one line each.
 - Dropped Lora 600 (used only by the "IPEL" wordmark, now Lora 500) to save 22 KB.
 - Course header is a grid: the royal band is the title cell's background stretched to the screen edges, and the enquiry panel sits in the next column, so it lines up with any title length.
 - UX audit started on the local build while the preview deploy waits for the GitHub repo to be private; it will be repeated on the deployed address.
+- Vercel project `ipel-website`, linked to the GitHub repo (production branch `main`). The preview was deployed to production from `claude/epic-brown-6in5o9` so it gets the plain address https://ipel-website.vercel.app; later pushes to the branch make protected branch previews until it is merged into `main`.
+- Vercel builds with Node 24.x, `npm ci`, `npm run build`, output `dist/`.
+- `BASE_URL=https://... npm run test:e2e` runs the browser tests against a deployed site; over this session's proxy they need `--workers=1`.

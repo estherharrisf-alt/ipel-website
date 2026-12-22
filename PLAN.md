@@ -144,9 +144,9 @@ Each phase ends with Playwright screenshots in `screenshots/phase-N/`, a compari
 - **Done when:** section 7 of the brief is met. Lighthouse mobile ≥ 95 for performance, accessibility and best practices.
 
 ### Phase 4: Preview deploy
-- [ ] Vercel project `ipel-website` via the Vercel connection, linked to the GitHub repo; deploy to production target (`ipel-website.vercel.app`), mode `preview`
-- [ ] On the live address: every page has `noindex` + the strip, 404 returns 404, WhatsApp links read correctly (no message sent)
-- [ ] Screenshots of the four journeys in `screenshots/preview/`, note for IPEL
+- [x] Vercel project `ipel-website` via the Vercel connection, linked to the GitHub repo; deploy to production target (`ipel-website.vercel.app`), mode `preview`
+- [x] On the live address: every page has `noindex` + the strip, 404 returns 404, WhatsApp links read correctly (no message sent)
+- [x] Screenshots of the four journeys in `screenshots/preview/`, note for IPEL
 - **Done when:** the address works and is hidden from search engines.
 
 ### Phase 5: UX audit

@@ -1,6 +1,6 @@
 # UX audit
 
-Reviewed as a demanding product designer seeing the site for the first time, on 22 Dec 2026, against the local production build (`npm run build` + `astro preview`). The Vercel preview isn't deployed yet: these checks will be repeated on the live address, and this file updated.
+Reviewed as a demanding product designer seeing the site for the first time, on 22 Dec 2026: first on the local production build, then repeated on the deployed preview at https://ipel-website.vercel.app (all 54 browser tests and Lighthouse were run against the live address).
 
 Findings are ranked by impact. **Status** says what happened.
 
@@ -47,14 +47,14 @@ Findings are ranked by impact. **Status** says what happened.
 
 **Responsiveness.** 320, 360, 390, 834, 1024 and 1440 px checked. Nothing scrolls sideways at 320 px on any of the 38 pages (automated, including the longest title). ✔
 
-**Performance (Lighthouse 13, mobile, local build).**
+**Performance (Lighthouse 13, mobile, deployed preview).**
 
 | Page | Performance | Accessibility | Best practices | SEO* | Weight |
 | --- | --- | --- | --- | --- | --- |
-| Home | 99 | 100 | 100 | 66 | 184 KB |
+| Home | 100 | 100 | 100 | 66 | 184 KB |
 | Programs | 100 | 100 | 100 | 66 | 81 KB |
-| Tailoring & Fashion Design | 100 | 100 | 100 | 66 | 141 KB |
-| Beauty Salon | 100 | 100 | 100 | 66 | 178 KB |
+| Tailoring & Fashion Design | 100 | 100 | 100 | 66 | 140 KB |
+| Beauty Salon | 100 | 100 | 100 | 66 | 177 KB |
 
 \*SEO is lower only because preview pages carry `noindex`, as intended. JavaScript in total: 3.8 KB (2.4 KB compressed).
 
