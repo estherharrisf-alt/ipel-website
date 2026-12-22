@@ -47,7 +47,7 @@ const gallery = await Promise.all(
       </div>
       <div class="hero-photos">
         <Photo photo={heroMain} eager sizes="(min-width: 960px) 25vw, (min-width: 640px) 50vw, 100vw" />
-        <Photo photo={heroSecond} class="second" sizes="(min-width: 960px) 25vw, 1px" widths={[400, 640]} />
+        <Photo photo={heroSecond} class="second" sizes="(min-width: 960px) 25vw, 1px" widths={[480, 720]} />
       </div>
     </div>
   </section>
@@ -78,7 +78,7 @@ const gallery = await Promise.all(
           <Photo
             photo={photo}
             sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw"
-            widths={[320, 480, 640]}
+            widths={[240, 360, 480]}
           />
           <figcaption>{caption}</figcaption>
         </figure>

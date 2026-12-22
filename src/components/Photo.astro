@@ -1,7 +1,10 @@
 ---
 // A class photo: responsive WebP, cropped with object-fit around the focus
-// point from content/photos.json. Lazy unless it is on the first screen.
-import { Image } from 'astro:assets';
+// point from content/photos.json. Photos on the first screen load at once.
+// The rest load only when they come near the screen, to save mobile data
+// (the browser's own lazy loading fetches far ahead); with JavaScript off a
+// plain lazy image is used instead.
+import { getImage } from 'astro:assets';
 import type { PhotoAsset } from '../lib/content.ts';
 
 interface Props {
@@ -12,27 +15,73 @@ interface Props {
   widths?: number[];
 }
 
-const { photo, sizes, class: className, eager = false, widths = [400, 640, 960] } = Astro.props;
+const { photo, sizes, class: className, eager = false, widths = [480, 800, 1000] } = Astro.props;
+const image = await getImage({ src: photo.src, widths, format: 'webp', quality: 55 });
+const largest = widths.at(-1)!;
+const width = Math.min(largest, photo.src.width);
+const height = Math.round((width * photo.src.height) / photo.src.width);
+const common = {
+  alt: photo.alt,
+  sizes,
+  width,
+  height,
+  style: `object-position: ${photo.focus}`,
+};
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 ---
 
-<Image
-  src={photo.src}
-  alt={photo.alt}
-  widths={widths}
-  sizes={sizes}
-  format="webp"
-  quality={68}
-  class:list={['photo', className]}
-  style={`object-position: ${photo.focus}`}
-  loading={eager ? 'eager' : 'lazy'}
-  fetchpriority={eager ? 'high' : 'auto'}
-  decoding={eager ? 'sync' : 'async'}
-/>
+{eager ? (
+  <img
+    class:list={['photo', className]}
+    src={image.src}
+    srcset={image.srcSet.attribute}
+    fetchpriority="high"
+    decoding="sync"
+    {...common}
+  />
+) : (
+  <>
+    <img
+      class:list={['photo', 'deferred', className]}
+      src={BLANK}
+      data-srcset={image.srcSet.attribute}
+      decoding="async"
+      {...common}
+    />
+    <noscript>
+      <img
+        class:list={['photo', className]}
+        src={image.src}
+        srcset={image.srcSet.attribute}
+        loading="lazy"
+        {...common}
+      />
+    </noscript>
+  </>
+)}
+
+<script>
+  import { initDeferredImages } from '../scripts/deferred-images.ts';
+  initDeferredImages();
+</script>
 
 <style>
   .photo {
     width: 100%;
     object-fit: cover;
     background: var(--mist);
+  }
+  .deferred {
+    opacity: 0;
+    transition: opacity 400ms var(--ease);
+  }
+  .deferred.is-loaded {
+    opacity: 1;
+  }
+  :global(.no-js) .deferred {
+    display: none;
+  }
+  noscript {
+    display: contents;
   }
 </style>

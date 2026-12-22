@@ -42,3 +42,10 @@ Minor decisions made during the build, one line each.
 - The Playwright suite runs on a phone (Pixel 7) and a 1440 px desktop; keyboard-only journeys run on desktop.
 - Astro 7's preview server backgrounds itself by default; tests start it with `--ignore-lock` so it stays in the foreground.
 - Validation messages in schemas.ts use a placeholder instead of a real number, so the phone number appears only in site.json.
+- Share images: one per page and per course, 1200 x 630 PNG (largest 42 KB), Lora title on royal blue with a gold rule and "IPEL | Institute of Professional Education, Liberia"; no photos, no crest.
+- Share-image eyebrows use existing wording: the track for courses, "Paynesville, Liberia" for Home, "Open to clients in Paynesville" for the salon.
+- Structured data: EducationalOrganization with the name; phone and address are added only when confirmed; a Course entry only for confirmed courses.
+- robots.txt allows crawling in both modes; sitemap.xml is generated only in live mode with a siteUrl.
+- Photos below the first screen load when they come within 200 px of the screen (tiny script) and fade in; with JavaScript off a normal lazy image is used. Chrome's own lazy loading fetches about 1,250 px ahead, which pushed Home to 460 KB before scrolling; now 181 KB.
+- Photo quality WebP 55, widths matched to slot size at 2x (gallery 240/360/480, full-width 480/800/1000).
+- Dropped Lora 600 (used only by the "IPEL" wordmark, now Lora 500) to save 22 KB.

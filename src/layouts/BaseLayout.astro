@@ -27,6 +27,24 @@ const base = site.siteUrl ?? (vercelUrl ? `https://${vercelUrl}` : Astro.url.ori
 const pagePath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
 const canonical = site.siteUrl ? new URL(pagePath, site.siteUrl).href : null;
 const imageUrl = new URL(shareImage, base).href;
+
+// Structured data: only facts IPEL has confirmed.
+const organization: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: site.fullName,
+  alternateName: site.name,
+};
+if (site.siteUrl) organization.url = site.siteUrl;
+if (site.phoneConfirmed) organization.telephone = site.phoneInternational;
+if (site.address.confirmed) {
+  organization.address = {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.road}, near ${site.address.near}, behind ${site.address.behind}`,
+    addressLocality: site.address.city,
+    addressCountry: 'LR',
+  };
+}
 ---
 
 <!doctype html>
@@ -57,6 +75,7 @@ const imageUrl = new URL(shareImage, base).href;
     <meta property="og:image:alt" content={title} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
     <slot name="head" />
   </head>
   <body>

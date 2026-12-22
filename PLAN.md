@@ -136,11 +136,11 @@ Each phase ends with Playwright screenshots in `screenshots/phase-N/`, a compari
 - **Done when:** the four journeys work by touch, by keyboard, and with JS off. State screenshots match `states/`.
 
 ### Phase 3: Quality
-- [ ] Share images (per course + per page, < 300 KB), titles and descriptions, JSON-LD (confirmed facts only)
-- [ ] Performance budget (home ≤ 300 KB above the fold, ≤ 10 KB JS), lazy photos, explicit sizes
-- [ ] axe clean, 44 px targets, 320 px without sideways scroll (longest title)
-- [ ] Tests: unit (messages, dates, launch check), e2e (4 journeys, filter + URL, 33 course links), no `note` text in `dist/`, phone number only from `site.json`
-- [ ] README for non-developers, `DECISIONS.md` up to date
+- [x] Share images (per course + per page, < 300 KB), titles and descriptions, JSON-LD (confirmed facts only)
+- [x] Performance budget (home ≤ 300 KB above the fold, ≤ 10 KB JS), lazy photos, explicit sizes
+- [x] axe clean, 44 px targets, 320 px without sideways scroll (longest title)
+- [x] Tests: unit (messages, dates, launch check), e2e (4 journeys, filter + URL, 33 course links), no `note` text in `dist/`, phone number only from `site.json`
+- [x] README for non-developers, `DECISIONS.md` up to date
 - **Done when:** section 7 of the brief is met. Lighthouse mobile ≥ 95 for performance, accessibility and best practices.
 
 ### Phase 4: Preview deploy

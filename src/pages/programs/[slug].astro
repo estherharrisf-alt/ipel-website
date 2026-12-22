@@ -26,12 +26,23 @@ const preview = isPreview(site);
 const photo = course.photo ? await getPhoto(course.photo) : null;
 const hasDetails = Boolean(course.summary) || course.topics.length > 0;
 const trackLabel = TRACK_LABELS[course.track];
+// A Course entry only once IPEL has confirmed the course.
+const courseData = course.confirmed
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: course.title,
+      ...(course.summary ? { description: course.summary } : {}),
+      provider: { '@type': 'EducationalOrganization', name: site.fullName },
+    }
+  : null;
 const description = course.summary
   ? course.summary
   : `${course.title}, ${trackLabel.toLowerCase()} at the Institute of Professional Education, Liberia. Ask about the next class on WhatsApp.`;
 ---
 
 <BaseLayout title={`${course.title} | IPEL`} description={description} shareImage={`/og/course/${course.slug}.png`}>
+  {courseData && <script slot="head" type="application/ld+json" set:html={JSON.stringify(courseData)} />}
   <div class="course-band">
     <div class="wrap">
       <div class="band-copy stack">
