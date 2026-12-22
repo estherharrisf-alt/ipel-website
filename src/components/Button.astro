@@ -1,0 +1,94 @@
+---
+// Link styled as a button: 52px high, label left, icon right.
+// WhatsApp links open in a new tab with rel="noopener".
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'main' | 'outline' | 'on-royal' | 'on-royal-outline';
+  icon?: 'arrow' | 'chat' | 'phone';
+  whatsapp?: boolean;
+}
+
+const { href, variant = 'main', icon = 'arrow', whatsapp = false, class: className, ...rest } = Astro.props;
+const external = whatsapp ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<a class:list={['btn', variant, className]} href={href} {...external} {...rest}>
+  <span class="btn-label">
+    <slot />
+    {whatsapp && <span class="visually-hidden"> (opens WhatsApp)</span>}
+  </span>
+  <Icon name={icon} size={icon === 'chat' ? 22 : 20} class="btn-icon" />
+</a>
+
+<style>
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 1px solid var(--royal);
+    border-radius: 4px;
+    background: var(--royal);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+      background-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+  .btn:hover {
+    background: var(--royal-dark);
+    border-color: var(--royal-dark);
+    color: var(--white);
+  }
+  .btn-label {
+    padding-block: 12px;
+  }
+  .btn :global(.btn-icon) {
+    flex-shrink: 0;
+    transition: transform var(--fast) var(--ease);
+  }
+  .btn:hover :global(.btn-icon) {
+    transform: translateX(3px);
+  }
+  .outline {
+    background: transparent;
+    color: var(--royal);
+  }
+  .outline:hover {
+    background: var(--white);
+    border-color: var(--royal);
+    color: var(--royal-dark);
+  }
+  .on-royal {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--royal);
+  }
+  .on-royal:hover {
+    background: var(--mist);
+    border-color: var(--mist);
+    color: var(--royal-dark);
+  }
+  .on-royal-outline {
+    background: transparent;
+    border-color: var(--royal-outline);
+    color: var(--white);
+  }
+  .on-royal-outline:hover {
+    background: var(--royal-dark);
+    border-color: var(--white);
+  }
+  @media (min-width: 640px) {
+    .btn {
+      align-self: flex-start;
+    }
+  }
+</style>

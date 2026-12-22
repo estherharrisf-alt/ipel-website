@@ -1,3 +1,15 @@
-# Brief folder stays local until the GitHub repo is private:
-# it holds photos without consent and internal team notes.
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.vercel/
+test-results/
+playwright-report/
+
+# Brief folder stays local: reference only, never served.
 ipel-website-brief/
+
+# Until the GitHub repo is private: class photos (no consent yet) and
+# screenshots that show them must not be published through git.
+src/assets/photos/
+screenshots/

@@ -1,6 +1,6 @@
 # IPEL website: build plan
 
-Status: **waiting for approval**. Sources: `ipel-website-brief/` (spec wins on scope and wording, mockups on look, `content/` on facts).
+Status: **approved 22 Dec 2026** (with a design upgrade: cleaner, smoother, better UX than the mockups, within the brand and the spec's wording). Sources: `ipel-website-brief/` (spec wins on scope and wording, mockups on look, `content/` on facts).
 
 Goal: a fast, phone-first, fully static Astro site with 5 page types + 404 (39 pages), WhatsApp and `tel:` enquiries only, a preview mode for IPEL and a live mode that refuses to build with unconfirmed facts. Simple, clean, no extras beyond the brief.
 
@@ -119,12 +119,12 @@ JSON-LD `EducationalOrganization` with the name. Phone and address are added onl
 Each phase ends with Playwright screenshots in `screenshots/phase-N/`, a comparison against the mockups, a commit and a short report.
 
 ### Phase 0: Foundations
-- [ ] Astro + TS strict, ESLint, Prettier, npm scripts (`dev`, `build`, `preview`, `check`, `test`, `test:e2e`, `launch:check`)
-- [ ] Copy `content/` and the photos and crest into the project
-- [ ] Tokens, base CSS, self-hosted Lora 500/600 and DM Sans 400/600/700 (Latin, woff2, preload two)
-- [ ] Zod schemas + collections, cross-checks (photo exists, slug unique)
-- [ ] Image pipeline (WebP 400/800/1200, focus point, sizes)
-- [ ] BaseLayout, Header (with phone menu markup), Footer, PreviewStrip, modes, robots, launch-gate
+- [x] Astro + TS strict, ESLint, Prettier, npm scripts (`dev`, `build`, `preview`, `check`, `test`, `test:e2e`, `launch:check`)
+- [x] Copy `content/` and the photos and crest into the project
+- [x] Tokens, base CSS, self-hosted Lora 500/600 and DM Sans 400/600/700 (Latin, woff2, preload two)
+- [x] Zod schemas + collections, cross-checks (photo exists, slug unique)
+- [x] Image pipeline (WebP 400/800/1200, focus point, sizes)
+- [x] BaseLayout, Header (with phone menu markup), Footer, PreviewStrip, modes, robots, launch-gate
 - **Done when:** header and footer match the mockups at 390, 834 and 1440. A broken `courses.json` fails the build with a clear message.
 
 ### Phase 1: Pages

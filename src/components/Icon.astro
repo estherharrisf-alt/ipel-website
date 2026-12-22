@@ -1,0 +1,33 @@
+---
+// Small line icons used in buttons and the menu. Decorative: always aria-hidden.
+interface Props {
+  name: 'arrow' | 'chat' | 'phone' | 'menu' | 'close';
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  arrow: 'M3 10h14M11 4l6 6-6 6',
+  chat: 'M3 17.5l1.3-3.8A7.3 7.3 0 1 1 7 16.3z',
+  phone:
+    'M4 2.5h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14.5 14.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z',
+  menu: 'M2 5h16M2 10h16M2 15h16',
+  close: 'M4.5 4.5l11 11M15.5 4.5l-11 11',
+};
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={paths[name]}></path>
+</svg>

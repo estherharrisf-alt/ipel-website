@@ -1,0 +1,100 @@
+[
+  {
+    "file": "01_Makeup-Practice.jpg",
+    "alt": "A student in an IPEL apron finishes a client's makeup",
+    "focus": "40% 20%",
+    "usedOn": [
+      "home",
+      "salon",
+      "course:makeup"
+    ],
+    "consent": false
+  },
+  {
+    "file": "02_Tie-Dye-Polo.jpg",
+    "alt": "Hands hold up a finished orange and purple tie-dye polo shirt",
+    "focus": "50% 45%",
+    "usedOn": [
+      "spare"
+    ],
+    "consent": false
+  },
+  {
+    "file": "03_Catering-Presentation.jpg",
+    "alt": "A catering student in uniform presents a plate of burgers",
+    "focus": "50% 30%",
+    "usedOn": [
+      "home",
+      "course:catering"
+    ],
+    "consent": false
+  },
+  {
+    "file": "04_Tie-Dye-Fabrics.jpg",
+    "alt": "Purple and orange tie-dye fabrics drying on a line",
+    "focus": "50% 40%",
+    "usedOn": [
+      "home",
+      "course:tie-dye-and-batik"
+    ],
+    "consent": false
+  },
+  {
+    "file": "05_Tailoring-Class.jpg",
+    "alt": "Students sew at treadle machines in a tailoring class",
+    "focus": "50% 38%",
+    "usedOn": [
+      "home",
+      "course:tailoring-and-fashion-design"
+    ],
+    "consent": false
+  },
+  {
+    "file": "06_Ribbon-Decoration.jpg",
+    "alt": "A student holds two red and gold ribbon bows",
+    "focus": "50% 35%",
+    "usedOn": [
+      "home"
+    ],
+    "consent": false
+  },
+  {
+    "file": "07_Pastry-Practice.jpg",
+    "alt": "Students roll dough together in a pastry class",
+    "focus": "50% 48%",
+    "usedOn": [
+      "home",
+      "about",
+      "course:pastry"
+    ],
+    "consent": false
+  },
+  {
+    "file": "08_Craft-Workshop.jpg",
+    "alt": "An instructor and two students work at a table of craft materials",
+    "focus": "50% 60%",
+    "usedOn": [
+      "home"
+    ],
+    "consent": false
+  },
+  {
+    "file": "09_Hair-Styling-Practice.jpg",
+    "alt": "A student styles a client's braided hair",
+    "focus": "50% 40%",
+    "usedOn": [
+      "salon",
+      "course:hair-styling-and-installation"
+    ],
+    "consent": false
+  },
+  {
+    "file": "10_Braiding-Practice.jpg",
+    "alt": "A student in an IPEL uniform braids a client's hair",
+    "focus": "60% 40%",
+    "usedOn": [
+      "salon"
+    ],
+    "consent": false
+  }
+]

@@ -1,0 +1,85 @@
+---
+import type { Site } from '../lib/schemas.ts';
+import { telUrl } from '../lib/messages.ts';
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+const { road, near, behind } = site.address;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>
+      <h2 class="small">Visit {site.name} in Paynesville</h2>
+      <p>
+        {road}, near {near}, behind {behind}
+      </p>
+    </div>
+    <div class="footer-links">
+      <a class="textlink" href={telUrl(site.phoneInternational)}>
+        Call {site.phoneDisplay}
+      </a>
+      <a class="textlink" href="/about#finding-the-campus">
+        Get directions
+      </a>
+      <a class="textlink" href="/programs#staff-training">
+        Staff training
+      </a>
+    </div>
+  </div>
+  <p class="wrap legal">{site.fullName}</p>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .footer-row {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 40px;
+  }
+  .footer-row p {
+    max-width: 420px;
+    margin-top: 12px;
+    color: var(--on-ink);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+  }
+  .footer-links a {
+    color: var(--white);
+  }
+  .footer-links a:hover {
+    color: var(--on-ink);
+  }
+  .legal {
+    padding-top: 20px;
+    padding-bottom: 36px;
+    font-size: 14px;
+    color: var(--legal);
+  }
+  @media (min-width: 960px) {
+    .footer-row {
+      flex-direction: row;
+      gap: 80px;
+      padding-top: 64px;
+    }
+    .footer-row > * {
+      flex: 1 1 0;
+    }
+    .footer-links {
+      align-content: flex-start;
+      gap: 4px 40px;
+    }
+    .legal {
+      padding-top: 32px;
+    }
+  }
+</style>

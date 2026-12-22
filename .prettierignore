@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+ipel-website-brief/
+screenshots/
+content/
+package-lock.json

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Makeup",
+    "messageName": "makeup",
+    "available": true,
+    "confirmed": false
+  },
+  {
+    "name": "Hair styling & installation",
+    "messageName": "hair styling & installation",
+    "available": true,
+    "confirmed": false
+  },
+  {
+    "name": "Braiding",
+    "messageName": "braiding",
+    "available": true,
+    "confirmed": false
+  },
+  {
+    "name": "Nails",
+    "messageName": "nails",
+    "available": true,
+    "confirmed": false
+  }
+]

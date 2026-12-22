@@ -1,0 +1,22 @@
+{
+  "mode": "preview",
+  "name": "IPEL",
+  "fullName": "Institute of Professional Education, Liberia",
+  "phoneDisplay": "0776 417 845",
+  "phoneInternational": "+231776417845",
+  "phoneConfirmed": false,
+  "address": {
+    "road": "72nd SKD Boulevard Road",
+    "near": "Excel Christian Academy",
+    "behind": "Roland Duo Estate",
+    "city": "Paynesville City",
+    "confirmed": false
+  },
+  "mapUrl": null,
+  "entrancePhoto": null,
+  "crest": {
+    "file": "crest-temporary.png",
+    "confirmed": false
+  },
+  "siteUrl": null
+}

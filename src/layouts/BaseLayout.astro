@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCrest, getSite, isPreview } from '../lib/content.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the share image, for example /og/home.png */
+  shareImage: string;
+}
+
+const { title, description, shareImage } = Astro.props;
+const site = await getSite();
+const preview = isPreview(site);
+const crest = await getCrest(site);
+const [favicon, touchIcon] = await Promise.all([
+  getImage({ src: crest, width: 32, height: 31, format: 'png' }),
+  getImage({ src: crest, width: 180, height: 174, format: 'png' }),
+]);
+
+// Absolute URLs for share previews: the real address once set, else the Vercel address.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const base = site.siteUrl ?? (vercelUrl ? `https://${vercelUrl}` : Astro.url.origin);
+const pagePath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+const canonical = site.siteUrl ? new URL(pagePath, site.siteUrl).href : null;
+const imageUrl = new URL(shareImage, base).href;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.className = 'js';
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
+    {!preview && canonical && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#103780" />
+    <link rel="icon" href={favicon.src} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lora-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    {preview && <div class="preview-strip">Preview for IPEL to review. Not public yet.</div>}
+    <Header site={site} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer site={site} />
+  </body>
+</html>
+
+<style>
+  .preview-strip {
+    padding: 8px 20px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

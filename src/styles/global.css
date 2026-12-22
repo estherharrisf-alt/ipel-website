@@ -1,0 +1,314 @@
+/* IPEL: tokens, fonts, base and shared pieces. Phone first.
+   Breakpoints: 640px (tablet) and 960px (desktop). Light mode only.
+   Values come from the mockup's styles.css and design-tokens.md. */
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Lora;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/lora-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Lora;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/lora-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  --royal: #103780;
+  --royal-dark: #0a2558;
+  --ink: #162337;
+  --muted: #465166;
+  --paper: #fcfbf7;
+  --white: #ffffff;
+  --mist: #eef2f9;
+  --bubble: #dfe8f7;
+  --on-royal: #dce4f3;
+  --on-ink: #d3dae6;
+  --line: #dde1e8;
+  --field: #76829a;
+  --gold: #bd8b28; /* rules only, never text or focus */
+  --filter-track: #e1e8f4;
+  --royal-outline: #8fa5d1;
+  --legal: #b9c3d4;
+
+  --serif: Lora, Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', Arial, Helvetica, sans-serif;
+
+  --gutter: 20px;
+  --section: 48px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 160ms;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--royal);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: color var(--fast) var(--ease);
+}
+a:hover {
+  color: var(--royal-dark);
+}
+
+/* Ink ring with a white gap, so focus shows on light, royal and ink backgrounds. */
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: 38px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 30px;
+}
+h2.small,
+.h2-small {
+  font-size: 26px;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lead {
+  font-size: 17px;
+}
+.muted {
+  color: var(--muted);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Things that only work with JavaScript are hidden when it does not run. */
+.no-js .needs-js {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 10;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 12px;
+  color: var(--white);
+}
+
+/* Text link with a 48px target */
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+}
+
+/* Lists of links: subjects, courses */
+.linklist a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+.linklist a:hover {
+  text-decoration: underline;
+}
+
+/* Panels: enquiry, salon form, talk to us */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 18px;
+  border-top: 3px solid var(--gold);
+  background: var(--mist);
+}
+.panel h2 {
+  margin-bottom: 6px;
+}
+
+.band {
+  background: var(--mist);
+}
+
+.section {
+  padding-block: var(--section);
+}
+.section.tight {
+  padding-top: 0;
+}
+
+/* "To confirm with IPEL" note, preview only */
+.todo {
+  padding: 14px 16px;
+  border: 1px dashed var(--field);
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --gutter: 40px;
+    --section: 88px;
+  }
+  h1 {
+    font-size: 60px;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    font-size: 38px;
+  }
+  h2.small,
+  .h2-small {
+    font-size: 28px;
+  }
+  .lead {
+    font-size: 20px;
+  }
+  .panel {
+    padding: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
